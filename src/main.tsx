@@ -14,7 +14,7 @@ if (!rootElement) throw new Error('Missing <div id="root"> in index.html');
 
 ReactDOM.createRoot(rootElement).render(
   <React.StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <ToastProvider>
         <MyListProvider>
           <RecentlyViewedProvider>
