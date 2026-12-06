@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useMemo, useState, type ReactNo
 import { getMediaType, getTitle } from '../utils/helpers';
 import type { MediaItem, MediaType } from '../types/tmdb';
 
-export interface TrailerTarget {
+interface TrailerTarget {
   id: number;
   mediaType: MediaType;
   title: string;

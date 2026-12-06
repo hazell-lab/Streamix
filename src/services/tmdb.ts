@@ -16,7 +16,7 @@ const API_KEY = import.meta.env.VITE_TMDB_API_KEY;
 export const hasApiKey = Boolean(API_KEY) && API_KEY !== 'your_tmdb_api_key_here';
 
 // An Error that also remembers the HTTP status, so callers can react to e.g. 404.
-export class TmdbError extends Error {
+class TmdbError extends Error {
   status?: number;
 
   constructor(message: string, status?: number) {
