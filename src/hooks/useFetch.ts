@@ -7,7 +7,7 @@ interface FetchState<T> {
   error: string | null;
 }
 
-export interface UseFetchResult<T> extends FetchState<T> {
+interface UseFetchResult<T> extends FetchState<T> {
   refetch: () => void;
 }
 

@@ -1,6 +1,6 @@
 import type { ImageSize, ListItem, MediaItem, MediaType, Video } from '../types/tmdb';
 
-export const IMAGE_BASE_URL = 'https://image.tmdb.org/t/p';
+const IMAGE_BASE_URL = 'https://image.tmdb.org/t/p';
 
 // Shared width classes so skeleton rows and real rows line up perfectly.
 export const ROW_CARD_WIDTH = 'w-[44vw] sm:w-[30vw] md:w-[22vw] lg:w-[17vw] xl:w-[14vw]';

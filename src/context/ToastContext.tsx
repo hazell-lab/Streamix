@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useMemo, useRef, useState, type
 
 export type ToastType = 'success' | 'info' | 'error';
 
-export interface Toast {
+interface Toast {
   id: number;
   message: string;
   type: ToastType;

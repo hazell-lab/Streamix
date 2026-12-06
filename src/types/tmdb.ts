@@ -53,7 +53,7 @@ export interface Video {
   name?: string;
 }
 
-export interface CastMember {
+interface CastMember {
   id: number;
   name: string;
   character?: string;
@@ -61,7 +61,7 @@ export interface CastMember {
   profile_path: string | null;
 }
 
-export interface Season {
+interface Season {
   id: number;
   name: string;
   season_number: number;

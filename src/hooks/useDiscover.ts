@@ -13,7 +13,7 @@ interface DiscoverState {
   moreError: string | null;
 }
 
-export interface UseDiscoverResult extends DiscoverState {
+interface UseDiscoverResult extends DiscoverState {
   hasMore: boolean;
   loadMore: () => void;
   retry: () => void;
