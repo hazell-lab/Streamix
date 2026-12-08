@@ -4,7 +4,7 @@ A cinematic, Netflix-inspired streaming UI built with **React, TypeScript, Vite 
 
 > Streamix is a front-end portfolio project. It is not affiliated with Netflix, and it does not host or stream any videos (trailers are embedded from YouTube).
 
-**[🔗 Live Demo](https://hazell-lab.github.io/Streamix/)** · [Source code](https://github.com/hazell-lab/Streamix) · [Portfolio](https://hazimaqil-portfolio.netlify.app)
+**[🔗 Live Demo](https://hazell-lab.github.io/Streamix/)** · [Source code](https://github.com/hazell-lab/Streamix) · [Portfolio](https://hazell-lab.github.io)
 
 ![Streamix home page](docs/screenshot.png)
 
@@ -150,6 +150,6 @@ This product uses the TMDB API but is not endorsed or certified by TMDB. Movie d
 
 Built by **Hazim Aqil**, Software Engineering student at the German-Malaysian Institute (GMI).
 
-- Portfolio: [hazimaqil-portfolio.netlify.app](https://hazimaqil-portfolio.netlify.app)
+- Portfolio: [hazell-lab.github.io](https://hazell-lab.github.io)
 - GitHub: [@hazell-lab](https://github.com/hazell-lab)
 - LinkedIn: [mdhazimaqil](https://www.linkedin.com/in/mdhazimaqil/)
