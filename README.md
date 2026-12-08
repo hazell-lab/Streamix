@@ -88,7 +88,7 @@ Restart `npm run dev` after editing `.env`.
 ```
 Streamix/
 ├── docs/                    # README screenshot + TypeScript notes
-├── .github/workflows/       # GitHub Pages deploy
+├── .github/workflows/       # pull request checks + GitHub Pages deploy
 ├── public/                  # favicon
 ├── src/
 │   ├── assets/              # placeholder image used as a fallback
@@ -112,7 +112,7 @@ Streamix/
 
 ## Deploying
 
-The live demo is at [hazell-lab.github.io/Streamix](https://hazell-lab.github.io/Streamix/). `.github/workflows/pages.yml` lints, tests, type-checks and builds the app on every push to `main`, then publishes it to GitHub Pages. To set it up in your own copy:
+The live demo is at [hazell-lab.github.io/Streamix](https://hazell-lab.github.io/Streamix/). `.github/workflows/pages.yml` lints, tests, type-checks and builds the app on every push to `main`, then publishes it to GitHub Pages. `.github/workflows/ci.yml` runs the same checks and build on every pull request into `main`, without deploying. To set it up in your own copy:
 
 1. Under **Settings → Pages**, set **Source** to **GitHub Actions**.
 2. Under **Settings → Secrets and variables → Actions**, add a repository secret named `VITE_TMDB_API_KEY` with your TMDB key.

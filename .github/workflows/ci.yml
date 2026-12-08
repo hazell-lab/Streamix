@@ -1,0 +1,31 @@
+# checks every pull request into main before it can be merged:
+# lint, type check, tests and a production build (no deploy)
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# a new push to the same pull request cancels the older run
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      # the TMDB key is not needed to check that the app builds
+      - run: npx vite build --base=/${{ github.event.repository.name }}/
