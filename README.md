@@ -89,7 +89,7 @@ Restart `npm run dev` after editing `.env`.
 Streamix/
 ├── docs/                    # README screenshot + TypeScript notes
 ├── .github/workflows/       # GitHub Pages deploy
-├── public/                  # favicon + SPA redirect files (Netlify / Vercel)
+├── public/                  # favicon
 ├── src/
 │   ├── assets/              # placeholder image used as a fallback
 │   ├── components/          # Navbar, Hero, MovieRow, MovieCard, MovieGrid, TrailerModal,
@@ -118,8 +118,6 @@ The live demo is at [hazell-lab.github.io/Streamix](https://hazell-lab.github.io
 2. Under **Settings → Secrets and variables → Actions**, add a repository secret named `VITE_TMDB_API_KEY` with your TMDB key.
 
 The workflow builds with `--base=/<repo name>/` and the router reads that base path, so every link stays inside `/Streamix/`. GitHub Pages has no rewrites, so the workflow also copies `index.html` to `404.html`: opening `/Streamix/movie/123` directly still loads the app, which then shows the right page.
-
-Other hosts work too: `public/_redirects` (Netlify) and `vercel.json` (Vercel) rewrite every route to `index.html`. Add `VITE_TMDB_API_KEY` as an environment variable in the hosting dashboard.
 
 > Note: any `VITE_` variable is bundled into the JavaScript the browser downloads, so the TMDB key is visible to anyone who inspects the site. That is normal for a front-end-only TMDB project (the key is free and read-only), but never put a secret key in a `VITE_` variable.
 
