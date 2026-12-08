@@ -40,7 +40,7 @@ A cinematic, Netflix-inspired streaming UI built with **React, TypeScript, Vite 
 
 ## Installation
 
-Requires **Node.js 20.19 or newer**.
+Requires **Node.js 22.12 or newer**.
 
 ```bash
 git clone https://github.com/hazell-lab/Streamix.git
