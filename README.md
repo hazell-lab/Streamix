@@ -47,7 +47,7 @@ A cinematic, Netflix-inspired streaming UI built with **React, TypeScript, Vite 
 | Lucide React | Icons |
 | LocalStorage | Profiles, and each one's My List, Recently Viewed and watch progress |
 | ESLint 9 | Linting (React + Hooks rules) |
-| Vitest + React Testing Library | Unit, hook and component tests (52 tests) |
+| Vitest + React Testing Library | Unit, hook and component tests (55 tests) |
 
 ## Installation
 
@@ -100,7 +100,8 @@ Restart `npm run dev` after editing `.env`.
 Streamix/
 ├── docs/                    # README pictures, testing and TypeScript notes
 ├── .github/workflows/       # pull request checks + GitHub Pages deploy
-├── public/                  # favicon
+├── build/                   # writes a file for each main page
+├── public/                  # favicon and link preview picture
 ├── src/
 │   ├── assets/              # placeholder image used as a fallback
 │   ├── components/          # Navbar, Hero, MovieRow, MovieCard, MovieGrid, TrailerModal,
@@ -128,7 +129,7 @@ The live demo is at [hazell-lab.github.io/Streamix](https://hazell-lab.github.io
 1. Under **Settings → Pages**, set **Source** to **GitHub Actions**.
 2. Under **Settings → Secrets and variables → Actions**, add a repository secret named `VITE_TMDB_API_KEY` with your TMDB key.
 
-The workflow builds with `--base=/<repo name>/` and the router reads that base path, so every link stays inside `/Streamix/`. GitHub Pages has no rewrites, so the workflow also copies `index.html` to `404.html`: opening `/Streamix/movie/123` directly still loads the app, which then shows the right page.
+The workflow builds with `--base=/<repo name>/` and the router reads that base path, so every link stays inside `/Streamix/`. GitHub Pages has no rewrites and only serves files that exist, so the build (`build/pages.ts`) writes a real file for each main page, such as `movies.html` for `/movies`, with its own title and description for link previews. Every other address, such as `/Streamix/movie/123`, gets `404.html`, which still loads the app and shows the right page. `SITE_URL` is the site's full address, which link previews need.
 
 > Note: any `VITE_` variable is bundled into the JavaScript the browser downloads, so the TMDB key is visible to anyone who inspects the site. That is normal for a front-end-only TMDB project (the key is free and read-only), but never put a secret key in a `VITE_` variable.
 
