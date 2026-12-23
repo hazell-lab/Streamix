@@ -1,46 +1,35 @@
-import Hero from '../components/Hero';
+import ComingSoon from '../components/ComingSoon';
 import MovieRow from '../components/MovieRow';
-import useFetch from '../hooks/useFetch';
+import Tonight from '../components/Tonight';
 import usePageTitle from '../hooks/usePageTitle';
 import { useRecentlyViewed } from '../context/RecentlyViewedContext';
-import {
-  getNowPlayingMovies,
-  getPopularMovies,
-  getPopularTV,
-  getTopRatedMovies,
-  getTrending,
-  getUpcomingMovies,
-} from '../services/tmdb';
-import { pseudoProgress } from '../utils/helpers';
+import { getNowPlayingMovies, getPopularTV, getTopRatedMovies } from '../services/tmdb';
 
 export default function Home() {
-  usePageTitle('Home');
-
-  const { items: recentlyViewed } = useRecentlyViewed();
-
-  // Same request as the "Trending Now" row (the service caches it, so it's only sent once).
-  const { data: trending } = useFetch(() => getTrending('all', 'week'), []);
-  // "Continue Watching" is a mock: trending titles with fake progress bars.
-  const continueWatching = (trending || []).slice(3, 11);
+  usePageTitle('What to watch');
+  const { items: recentlyViewed, clearRecent } = useRecentlyViewed();
 
   return (
     <main>
-      <Hero />
+      <Tonight />
 
-      <div className="relative z-10 -mt-16 space-y-2 sm:-mt-28">
-        {recentlyViewed.length > 0 && <MovieRow title="Recently Viewed" items={recentlyViewed} />}
-
-        <MovieRow title="Trending Now" fetcher={() => getTrending('all', 'week')} />
-
-        {continueWatching.length > 0 && (
-          <MovieRow title="Continue Watching" items={continueWatching} getProgress={(item) => pseudoProgress(item.id)} />
+      <div className="mt-12 space-y-10 lg:mt-16 lg:space-y-14">
+        {recentlyViewed.length > 0 && (
+          <MovieRow
+            title="Recently viewed"
+            items={recentlyViewed}
+            showType
+            action={
+              <button type="button" onClick={clearRecent} aria-label="Clear recently viewed" className="link py-2 text-sm text-haze">
+                Clear
+              </button>
+            }
+          />
         )}
-
-        <MovieRow title="Popular Movies" fetcher={getPopularMovies} mediaType="movie" />
-        <MovieRow title="Top Rated" fetcher={getTopRatedMovies} mediaType="movie" />
-        <MovieRow title="Now Playing" fetcher={getNowPlayingMovies} mediaType="movie" />
-        <MovieRow title="Upcoming" fetcher={getUpcomingMovies} mediaType="movie" />
-        <MovieRow title="Popular TV Shows" fetcher={getPopularTV} mediaType="tv" />
+        <MovieRow title="In cinemas now" fetcher={getNowPlayingMovies} mediaType="movie" />
+        <ComingSoon />
+        <MovieRow title="Popular TV shows" fetcher={getPopularTV} mediaType="tv" />
+        <MovieRow title="Highest rated movies" fetcher={getTopRatedMovies} mediaType="movie" />
       </div>
     </main>
   );

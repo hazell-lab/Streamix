@@ -1,24 +1,22 @@
 import MovieCard from './MovieCard';
-import { getMediaType } from '../utils/helpers';
+import { GRID_CLASSES, getMediaType } from '../utils/helpers';
 import type { MediaItem, MediaType } from '../types/tmdb';
 
 interface MovieGridProps {
   items: MediaItem[];
   mediaType?: MediaType;
+  showType?: boolean;
 }
 
-// Responsive poster grid used by Search, Movies, TV Shows and My List.
-export default function MovieGrid({ items, mediaType = 'movie' }: MovieGridProps) {
+// Responsive poster grid used by Search, Movies, TV shows and My List.
+export default function MovieGrid({ items, mediaType = 'movie', showType }: MovieGridProps) {
   return (
-    <div className="grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
+    <ul className={GRID_CLASSES}>
       {items.map((item) => (
-        <MovieCard
-          key={`${getMediaType(item, mediaType)}-${item.id}`}
-          item={item}
-          mediaType={mediaType}
-          variant="poster"
-        />
+        <li key={`${getMediaType(item, mediaType)}-${item.id}`}>
+          <MovieCard item={item} mediaType={mediaType} showType={showType} />
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }

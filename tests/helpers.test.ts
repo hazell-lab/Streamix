@@ -1,6 +1,11 @@
 // Unit tests for the pure helper functions. Run with: npm test (Vitest).
 import { expect, test } from 'vitest';
 import {
+  getDayPart,
+  getEndTime,
+  getLanguageName,
+  posterSrcSet,
+  toIsoDate,
   formatRuntime,
   getErrorMessage,
   getMediaType,
@@ -10,7 +15,6 @@ import {
   imageUrl,
   isListItem,
   pickTrailer,
-  pseudoProgress,
   toListItem,
   uniqueById,
 } from '../src/utils/helpers';
@@ -64,13 +68,31 @@ test('pickTrailer prefers official YouTube trailers', () => {
   expect(pickTrailer([])).toBe(null);
 });
 
-test('pseudoProgress is stable and stays between 15 and 84', () => {
-  expect(pseudoProgress(550)).toBe(pseudoProgress(550));
-  for (const id of [1, 42, 550, 1399, 99999]) {
-    const value = pseudoProgress(id);
-    expect(value).toBeGreaterThanOrEqual(15);
-    expect(value).toBeLessThanOrEqual(84);
-  }
+test('getEndTime adds the running time to now', () => {
+  const now = new Date(2026, 0, 10, 20, 58);
+  expect(getEndTime(136, now, 'en-GB')).toEqual({ clock: '23:14', period: '' });
+  expect(getEndTime(136, now, 'en-US')).toEqual({ clock: '11:14', period: 'PM' });
+});
+
+test('getEndTime rolls past midnight', () => {
+  expect(getEndTime(120, new Date(2026, 0, 10, 23, 30), 'en-GB').clock).toMatch(/^0?1:30$/);
+});
+
+test('getDayPart matches the time of day', () => {
+  const at = (hour: number) => getDayPart(new Date(2026, 0, 10, hour));
+  expect(at(4)).toBe('tonight');
+  expect(at(5)).toBe('this morning');
+  expect(at(12)).toBe('this afternoon');
+  expect(at(17)).toBe('tonight');
+});
+
+test('toIsoDate uses the local date', () => {
+  expect(toIsoDate(new Date(2026, 0, 5, 23, 59))).toBe('2026-01-05');
+});
+
+test('posterSrcSet lists each size, or nothing without a poster', () => {
+  expect(posterSrcSet('/a.jpg')).toContain('/w342/a.jpg 342w');
+  expect(posterSrcSet(null)).toBeUndefined();
 });
 
 test('uniqueById removes duplicates but keeps a movie and show with the same id', () => {
@@ -102,4 +124,10 @@ test('getErrorMessage reads Error messages and falls back for anything else', ()
   expect(getErrorMessage(new Error('Network error'))).toBe('Network error');
   expect(getErrorMessage('oops')).toBe('Something went wrong.');
   expect(getErrorMessage(undefined, 'Custom fallback')).toBe('Custom fallback');
+});
+
+test('getLanguageName spells out the language, or returns null for unknown codes', () => {
+  expect(getLanguageName('en')).toBe('English');
+  expect(getLanguageName('not a code')).toBeNull();
+  expect(getLanguageName(undefined)).toBeNull();
 });

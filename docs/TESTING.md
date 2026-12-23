@@ -1,6 +1,6 @@
 # Testing in Streamix
 
-Streamix has **34 automated tests** that run with **Vitest** and **React Testing Library**.
+Streamix has **41 automated tests** that run with **Vitest** and **React Testing Library**.
 
 ```bash
 npm test             # run every test once
@@ -11,13 +11,14 @@ npm run test:watch   # re-run the tests each time you save a file
 
 | File | What it checks |
 | --- | --- |
-| `tests/helpers.test.ts` | Pure functions: titles, years, ratings, runtimes, trailer picking, de-duplication, LocalStorage validation |
+| `tests/helpers.test.ts` | Pure functions: titles, years, ratings, runtimes, end times, trailer picking, de-duplication, LocalStorage validation |
 | `tests/hooks/useDebounce.test.ts` | The search box value only updates after typing stops (uses fake timers) |
 | `tests/hooks/useLocalStorage.test.ts` | Saving, loading, corrupted JSON, and syncing between browser tabs |
 | `tests/components/SearchBar.test.tsx` | Typing, the clear button, and submitting with Enter |
 | `tests/components/GenreFilter.test.tsx` | Selecting genres, `aria-pressed` for screen readers, the loading state |
 | `tests/components/ErrorMessage.test.tsx` | `role="alert"` and the "Try again" button |
 | `tests/components/MovieCard.test.tsx` | Adding and removing a title from My List, LocalStorage, toast messages |
+| `tests/components/Tonight.test.tsx` | The end time changes when another movie is picked, and a failed load can be retried |
 | `tests/components/TrailerModal.test.tsx` | Opening the trailer, Escape to close, focus returning to the Play button, no-trailer and error states |
 
 ## How the tests are set up

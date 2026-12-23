@@ -9,6 +9,7 @@ import type {
   SortOption,
   Video,
 } from '../types/tmdb';
+import { toIsoDate } from '../utils/helpers';
 
 const API_KEY = import.meta.env.VITE_TMDB_API_KEY;
 
@@ -93,7 +94,20 @@ export const getTrending = (type: MediaType | 'all' = 'all', timeWindow: 'day' |
 export const getPopularMovies = () => getList('/movie/popular', 'movie');
 export const getTopRatedMovies = () => getList('/movie/top_rated', 'movie');
 export const getNowPlayingMovies = () => getList('/movie/now_playing', 'movie');
-export const getUpcomingMovies = () => getList('/movie/upcoming', 'movie');
+
+// TMDB's own "upcoming" list includes films that are already out, so ask for
+// cinema releases dated after today instead.
+export async function getUpcomingMovies(): Promise<MediaItem[]> {
+  const tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  const data = await request<PagedResults<MediaItem>>('/discover/movie', {
+    'primary_release_date.gte': toIsoDate(tomorrow),
+    with_release_type: '2|3',
+    sort_by: 'popularity.desc',
+    include_adult: false,
+  });
+  return tag(data.results, 'movie');
+}
 
 export const getPopularTV = () => getList('/tv/popular', 'tv');
 export const getTopRatedTV = () => getList('/tv/top_rated', 'tv');
@@ -111,6 +125,22 @@ export async function getDetails(type: MediaType, id: string | number): Promise<
     similar: { ...data.similar, results: tag(data.similar?.results, type) },
     recommendations: { ...data.recommendations, results: tag(data.recommendations?.results, type) },
   };
+}
+
+// A short list to choose from right now: trending films that are already out
+// and have a known running time.
+export async function getTonightPicks(today: string, count = 5): Promise<MediaDetails[]> {
+  const trending = await getTrending('movie', 'day');
+  const candidates = trending
+    .filter((item) => item.backdrop_path && item.overview && item.release_date && item.release_date <= today)
+    .slice(0, count + 3);
+
+  // One film failing to load should not lose the others.
+  const results = await Promise.allSettled(candidates.map((item) => getDetails('movie', item.id)));
+  const films = results.flatMap((result) => (result.status === 'fulfilled' ? [result.value] : []));
+  if (candidates.length > 0 && films.length === 0) throw new Error("The movies didn't load. Check your connection.");
+
+  return films.filter((film) => (film.runtime ?? 0) >= 40).slice(0, count);
 }
 
 export async function getVideos(type: MediaType, id: number): Promise<Video[]> {

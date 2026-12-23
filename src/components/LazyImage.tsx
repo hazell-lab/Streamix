@@ -9,22 +9,25 @@ interface LazyImageProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, 'src'
   imgClassName?: string;
 }
 
-function LazyImageInner({ src, alt, className = '', imgClassName = '', ...rest }: LazyImageProps) {
+function LazyImageInner({ src, alt, className = '', imgClassName = '', srcSet, sizes, ...rest }: LazyImageProps) {
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
   const finalSrc = !src || failed ? placeholder : src;
 
   return (
-    <div className={`relative overflow-hidden bg-surface-card ${className}`}>
+    <div className={`relative overflow-hidden bg-velvet-raised ${className}`}>
       {!loaded && <div className="skeleton absolute inset-0 rounded-none" aria-hidden="true" />}
       <img
+        // The fallback image must not be overridden by the original's srcset.
+        srcSet={finalSrc === src ? srcSet : undefined}
+        sizes={sizes}
         src={finalSrc}
         alt={alt}
         loading="lazy"
         decoding="async"
         onLoad={() => setLoaded(true)}
         onError={() => setFailed(true)}
-        className={`h-full w-full object-cover transition-opacity duration-500 ${
+        className={`h-full w-full object-cover transition-opacity duration-300 ${
           loaded ? 'opacity-100' : 'opacity-0'
         } ${imgClassName}`}
         {...rest}

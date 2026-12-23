@@ -1,56 +1,44 @@
+@import '@fontsource-variable/hepta-slab/index.css';
+@import '@fontsource-variable/hanken-grotesk/index.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@keyframes shimmer {
-  0% {
-    background-position: -600px 0;
-  }
-  100% {
-    background-position: 600px 0;
+@keyframes pulse-soft {
+  50% {
+    opacity: 0.55;
   }
 }
 
 @layer base {
   html {
     color-scheme: dark;
+    scrollbar-color: #5b3a64 #24102b;
   }
 
   body {
-    @apply overflow-x-hidden bg-surface font-sans text-white antialiased;
+    @apply bg-velvet font-sans text-chalk antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
   }
 
   ::selection {
-    @apply bg-brand text-white;
+    @apply bg-ticket text-velvet;
   }
 
-  /* Custom scrollbar */
-  * {
-    scrollbar-width: thin;
-    scrollbar-color: #3a3a46 #0b0b0f;
-  }
-
-  ::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
-  }
-
-  ::-webkit-scrollbar-track {
-    background: #0b0b0f;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: #3a3a46;
-    border-radius: 999px;
-    border: 2px solid #0b0b0f;
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background: #e50914;
+  /* One focus style everywhere. */
+  :focus-visible {
+    outline: 3px solid #f7c948;
+    outline-offset: 3px;
   }
 }
 
-/* Respect the OS "reduce motion" setting: no hover zooms, page slides or shimmer. */
+/* Respect the OS "reduce motion" setting. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -64,36 +52,134 @@
 
 @layer components {
   .page-x {
-    @apply px-4 sm:px-8 lg:px-14;
+    @apply mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-12;
+  }
+
+  .page-title {
+    @apply font-display text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl;
+  }
+
+  .section-title {
+    @apply font-display text-xl font-bold leading-tight sm:text-2xl;
   }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-semibold transition duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 sm:px-6 sm:py-2.5 sm:text-base;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-5 py-2 text-base font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-60;
   }
 
   .btn-primary {
-    @apply bg-white text-black hover:bg-white/80;
+    @apply bg-ticket text-velvet hover:bg-ticket-deep;
   }
 
   .btn-secondary {
-    @apply bg-white/20 text-white backdrop-blur hover:bg-white/30;
+    @apply border border-velvet-line bg-velvet-raised text-chalk hover:border-haze;
   }
 
-  .btn-brand {
-    @apply bg-brand text-white hover:bg-brand-dark;
+  .link {
+    @apply underline decoration-velvet-line decoration-2 underline-offset-4 transition-colors hover:decoration-ticket;
+  }
+
+  .icon-btn {
+    @apply inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-haze transition-colors hover:bg-velvet-raised hover:text-chalk disabled:pointer-events-none disabled:opacity-35;
+  }
+
+  /*
+   * A cinema ticket: the film on one side, a yellow stub on the other, joined
+   * by a perforated line with a punched notch at each end.
+   * The seam runs across on phones and down from `lg` up.
+   */
+  .ticket {
+    @apply relative grid overflow-hidden rounded-2xl bg-velvet-raised;
+  }
+
+  .ticket-stub {
+    @apply relative bg-ticket text-velvet;
+    border-top: 3px dashed #24102b;
+  }
+
+  .ticket-stub::before,
+  .ticket-stub::after {
+    content: '';
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #24102b;
+    top: -16px;
+  }
+
+  .ticket-stub::before {
+    left: -14px;
+  }
+
+  .ticket-stub::after {
+    right: -14px;
+  }
+
+  /* On phones the home page tears the stub off the top, next to the picker. */
+  @media (max-width: 1023px) {
+    .ticket-stub-first .ticket-stub {
+      border-top: 0;
+      border-bottom: 3px dashed #24102b;
+    }
+
+    .ticket-stub-first .ticket-stub::before,
+    .ticket-stub-first .ticket-stub::after {
+      top: auto;
+      bottom: -16px;
+      z-index: 1;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .ticket {
+      grid-template-columns: minmax(0, 1fr) 15rem;
+    }
+
+    .ticket-stub {
+      border-top: 0;
+      border-left: 3px dashed #24102b;
+    }
+
+    .ticket-stub::before,
+    .ticket-stub::after {
+      left: -16px;
+      right: auto;
+    }
+
+    .ticket-stub::before {
+      top: -14px;
+    }
+
+    .ticket-stub::after {
+      top: auto;
+      bottom: -14px;
+    }
+  }
+
+  /* Card buttons: always there on touch screens, on hover or focus with a mouse. */
+  .card-action {
+    @apply absolute bottom-2 flex h-10 w-10 items-center justify-center rounded-full bg-velvet text-chalk transition-[opacity,background-color,color] duration-150 hover:bg-ticket hover:text-velvet;
+  }
+
+  @media (hover: hover) {
+    .card-action:not([aria-pressed='true']) {
+      opacity: 0;
+    }
+
+    .card:hover .card-action,
+    .card:focus-within .card-action {
+      opacity: 1;
+    }
+  }
+
+  .card-action[aria-pressed='true'] {
+    @apply bg-ticket text-velvet;
   }
 
   .skeleton {
-    @apply rounded-md bg-surface-card;
-    background-image: linear-gradient(
-      90deg,
-      transparent,
-      rgba(255, 255, 255, 0.07),
-      transparent
-    );
-    background-size: 600px 100%;
-    background-repeat: no-repeat;
-    animation: shimmer 1.4s infinite linear;
+    @apply rounded-md bg-velvet-raised;
+    animation: pulse-soft 1.6s infinite ease-in-out;
   }
 }
 

@@ -2,9 +2,9 @@ import BrowsePage, { type BrowseRow } from './BrowsePage';
 import { getPopularMovies, getTopRatedMovies, getUpcomingMovies } from '../services/tmdb';
 
 const ROWS: BrowseRow[] = [
-  { title: 'Popular', fetcher: getPopularMovies },
-  { title: 'Top Rated', fetcher: getTopRatedMovies },
-  { title: 'Upcoming', fetcher: getUpcomingMovies },
+  { title: 'Most popular', fetcher: getPopularMovies },
+  { title: 'Highest rated', fetcher: getTopRatedMovies },
+  { title: 'Coming to cinemas', fetcher: getUpcomingMovies },
 ];
 
 export default function Movies() {

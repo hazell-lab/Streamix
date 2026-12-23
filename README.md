@@ -1,27 +1,32 @@
 # Streamix
 
-A cinematic, Netflix-inspired streaming UI built with **React, TypeScript, Vite and Tailwind CSS**, powered by real data from the **TMDB API**. Browse trending titles, watch trailers, search, filter by genre and keep a personal watch list that survives page refreshes.
+Work out what to watch, and what time you'd be done. Streamix suggests a few movies, shows when each one ends if you start it now, and lets you watch trailers, search, filter by genre and save titles for later. Built with **React, TypeScript, Vite and Tailwind CSS** on real data from the **TMDB API**.
 
-> Streamix is a front-end portfolio project. It is not affiliated with Netflix, and it does not host or stream any videos (trailers are embedded from YouTube).
+> Streamix is a front-end portfolio project. It does not host or stream any videos (trailers are embedded from YouTube).
 
 **[🔗 Live Demo](https://hazell-lab.github.io/Streamix/)** · [Source code](https://github.com/hazell-lab/Streamix) · [Portfolio](https://hazell-lab.github.io)
 
-![Streamix home page](docs/screenshot.png)
+![Streamix home page](docs/screenshot.jpg)
 
 ## Features
 
-- **Home** – transparent navbar that turns solid on scroll, a random trending hero banner, and horizontal rows: Trending Now, Popular Movies, Top Rated, Now Playing, Upcoming, Popular TV Shows
-- **Smooth carousels** – left/right arrows, smooth scrolling, arrows appear only when there is more to scroll
-- **Movie cards** – hover-to-enlarge animation, play trailer, add to My List, details button, lazy-loaded images with fallbacks
-- **Details pages** (`/movie/:id`, `/tv/:id`) – backdrop, poster, rating, runtime/seasons, genres, cast, trailer, similar and recommended titles
+- **What to watch** – the home page offers five trending movies on a cinema ticket; the stub shows the time each one would end if you started now, in your own clock format
+- **Coming to cinemas** – upcoming releases in date order, ready to save
+- **Rows** – recently viewed, in cinemas now, popular TV shows and highest rated movies, with arrows that appear only when there is more to scroll
+- **Movie cards** – play the trailer or save to My List without leaving the page; posters are served in several sizes and lazy-loaded
+- **Details pages** (`/movie/:id`, `/tv/:id`) – end time, rating, genres, cast, seasons, trailer, similar and recommended titles
 - **Search** – debounced multi-search (movies + TV), loading skeletons, empty state, error handling, "Load more", shareable `?q=` URLs
 - **Movies & TV Shows pages** – curated rows plus genre filtering and sorting, both stored in the URL (e.g. `/movies?genre=28&sort=vote_average.desc`) so links can be shared, with pagination
 - **My List** – add/remove titles, persisted in LocalStorage and kept in sync across open tabs
 - **Trailer modal** – YouTube trailer from TMDB; closes with the X button, a click outside, or `Esc`; keeps keyboard focus inside while open and returns it to the button that opened it
-- **Extras** – Recently Viewed row, Continue Watching (mock) row, toast notifications, scroll-to-top button, 404 page, page fade transitions, custom scrollbar
-- **Responsive** – desktop, laptop, tablet and mobile, with a mobile menu
+- **Extras** – toast notifications, back-to-top button, 404 page
+- **Responsive** – desktop, tablet and mobile, with a bottom navigation bar on phones
 - **Fast first load** – every page except Home is code-split with `React.lazy`, so it is only downloaded when visited
-- **Accessible** – ARIA labels, visible focus states, `Esc` closes menus and dialogs, and animations switch off when the OS "reduce motion" setting is on
+- **Accessible** – skip link, ARIA labels, visible focus states, `Esc` closes the trailer, and animations switch off when the OS "reduce motion" setting is on
+
+## Design
+
+The look comes from a picture house: velvet purple, and a yellow ticket kept for the things that matter (the end time, the main action, the page you are on). Headings are set in Hepta Slab, after the wood type on old cinema bills, and everything else in Hanken Grotesk. The colours and type live in `tailwind.config.js`; the ticket itself is plain CSS in `src/index.css`.
 
 ## Tech stack
 
@@ -36,7 +41,7 @@ A cinematic, Netflix-inspired streaming UI built with **React, TypeScript, Vite 
 | Lucide React | Icons |
 | LocalStorage | My List + Recently Viewed |
 | ESLint 9 | Linting (React + Hooks rules) |
-| Vitest + React Testing Library | Unit, hook and component tests (34 tests) |
+| Vitest + React Testing Library | Unit, hook and component tests (41 tests) |
 
 ## Installation
 
@@ -92,7 +97,7 @@ Streamix/
 ├── public/                  # favicon
 ├── src/
 │   ├── assets/              # placeholder image used as a fallback
-│   ├── components/          # Navbar, Hero, MovieRow, MovieCard, MovieGrid, TrailerModal,
+│   ├── components/          # Navbar, Tonight, TicketStub, MovieRow, MovieCard, MovieGrid, TrailerModal,
 │   │                        # SearchBar, LoadingSkeleton, ErrorMessage, Footer, GenreFilter, ...
 │   ├── context/             # MyList, RecentlyViewed, Toast and Trailer providers
 │   ├── hooks/               # useFetch, useDebounce, useLocalStorage, useDiscover, ...

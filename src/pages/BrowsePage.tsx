@@ -13,8 +13,8 @@ import { hasImage } from '../utils/helpers';
 import type { MediaItem, MediaType, SortOption } from '../types/tmdb';
 
 const SORT_OPTIONS: { value: SortOption; label: string }[] = [
-  { value: 'popularity.desc', label: 'Popular' },
-  { value: 'vote_average.desc', label: 'Top Rated' },
+  { value: 'popularity.desc', label: 'Most popular' },
+  { value: 'vote_average.desc', label: 'Highest rated' },
 ];
 
 // Type guard: narrows a plain URL string to one of the allowed sort values.
@@ -69,13 +69,13 @@ export default function BrowsePage({ mediaType, title, rows }: BrowsePageProps) 
   };
 
   const activeGenre = (genres || []).find((genre) => genre.id === genreId);
-  const label = mediaType === 'movie' ? 'Movies' : 'TV Shows';
+  const label = mediaType === 'movie' ? 'movies' : 'TV shows';
   const visibleItems = discover.items.filter(hasImage);
 
   return (
-    <main className="pb-8 pt-24 sm:pt-28">
-      <header className="page-x space-y-5">
-        <h1 className="font-display text-5xl tracking-wide sm:text-6xl">{title}</h1>
+    <main className="pt-6 lg:pt-8">
+      <header className="page-x space-y-6">
+        <h1 className="page-title">{title}</h1>
         <GenreFilter
           genres={genres || []}
           selected={genreId}
@@ -85,7 +85,7 @@ export default function BrowsePage({ mediaType, title, rows }: BrowsePageProps) 
       </header>
 
       {!genreId ? (
-        <div className="mt-6 space-y-2">
+        <div className="mt-8 space-y-10 lg:space-y-14">
           {rows.map((row) => (
             <MovieRow key={row.title} title={row.title} fetcher={row.fetcher} mediaType={mediaType} />
           ))}
@@ -93,19 +93,19 @@ export default function BrowsePage({ mediaType, title, rows }: BrowsePageProps) 
       ) : (
         <section className="page-x mt-8" aria-label={`${activeGenre?.name || ''} ${label}`}>
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-            <h2 className="text-xl font-bold sm:text-2xl">
+            <h2 className="section-title">
               {activeGenre ? `${activeGenre.name} ${label}` : label}
             </h2>
 
-            <div className="flex gap-1 rounded-full bg-white/10 p-1" role="group" aria-label="Sort by">
+            <div className="flex rounded-lg border border-velvet-line p-1" role="group" aria-label="Sort by">
               {SORT_OPTIONS.map((option) => (
                 <button
                   key={option.value}
                   type="button"
                   onClick={() => handleSort(option.value)}
                   aria-pressed={sortBy === option.value}
-                  className={`rounded-full px-4 py-1.5 text-sm font-medium transition ${
-                    sortBy === option.value ? 'bg-white text-black' : 'text-white/70 hover:text-white'
+                  className={`min-h-9 rounded-md px-4 text-sm font-semibold transition-colors ${
+                    sortBy === option.value ? 'bg-chalk text-velvet' : 'text-haze hover:text-chalk'
                   }`}
                 >
                   {option.label}
@@ -121,10 +121,10 @@ export default function BrowsePage({ mediaType, title, rows }: BrowsePageProps) 
           )}
 
           {!discover.loading && !discover.error && visibleItems.length === 0 && (
-            <div className="flex flex-col items-center gap-3 py-16 text-center">
-              <SearchX className="h-12 w-12 text-white/30" aria-hidden="true" />
-              <p className="text-lg font-semibold">Nothing to show for this genre yet</p>
-              <p className="text-sm text-white/60">Try another genre or sort option.</p>
+            <div className="flex flex-col items-start gap-3 py-10">
+              <SearchX className="h-10 w-10 text-haze" aria-hidden="true" />
+              <p className="section-title">Nothing in this genre yet</p>
+              <p className="text-haze">Pick another genre, or change how the list is sorted.</p>
             </div>
           )}
 
@@ -133,7 +133,7 @@ export default function BrowsePage({ mediaType, title, rows }: BrowsePageProps) 
               <MovieGrid items={visibleItems} mediaType={mediaType} />
 
               {discover.moreError && (
-                <p role="alert" className="mt-6 text-center text-sm text-brand">
+                <p role="alert" className="mt-6 text-center text-rose">
                   {discover.moreError}
                 </p>
               )}
@@ -149,7 +149,7 @@ export default function BrowsePage({ mediaType, title, rows }: BrowsePageProps) 
                     {discover.loadingMore ? (
                       <>
                         <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                        Loading...
+                        Loading
                       </>
                     ) : (
                       'Load more'

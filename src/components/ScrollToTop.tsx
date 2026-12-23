@@ -20,7 +20,7 @@ export default function ScrollToTop() {
       type="button"
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
       aria-label="Scroll to top"
-      className="fixed bottom-5 right-5 z-40 flex h-11 w-11 animate-fade-in items-center justify-center rounded-full bg-brand text-white shadow-lg shadow-black/60 transition hover:scale-110 hover:bg-brand-dark sm:bottom-8 sm:right-8"
+      className="fixed bottom-20 right-4 z-40 flex h-11 w-11 animate-fade-in items-center justify-center rounded-full border border-velvet-line bg-velvet-raised text-chalk transition-colors hover:border-haze md:bottom-8 md:right-8"
     >
       <ArrowUp className="h-5 w-5" aria-hidden="true" />
     </button>

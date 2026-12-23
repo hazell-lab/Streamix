@@ -86,39 +86,42 @@ export default function TrailerModal() {
       aria-modal="true"
       aria-label={`${trailer.title} trailer`}
       onClick={closeTrailer}
-      className="fixed inset-0 z-[100] flex animate-fade-in items-center justify-center bg-black/85 p-3 backdrop-blur-sm sm:p-6"
+      className="fixed inset-0 z-[100] flex animate-fade-in items-center justify-center bg-[#12061a]/95 p-3 sm:p-6"
     >
-      <div onClick={(event) => event.stopPropagation()} className="relative w-full max-w-4xl animate-pop-in">
-        <button
-          type="button"
-          onClick={closeTrailer}
-          autoFocus
-          aria-label="Close trailer"
-          className="absolute -top-11 right-0 flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-brand"
-        >
-          <X className="h-5 w-5" aria-hidden="true" />
-        </button>
+      <div onClick={(event) => event.stopPropagation()} className="relative w-full max-w-5xl">
+        <div className="mb-3 flex items-center justify-between gap-4">
+          <p className="section-title line-clamp-2">{trailer.title}</p>
+          <button
+            type="button"
+            onClick={closeTrailer}
+            autoFocus
+            aria-label="Close trailer"
+            className="icon-btn bg-velvet-raised text-chalk"
+          >
+            <X className="h-5 w-5" aria-hidden="true" />
+          </button>
+        </div>
 
-        <div className="relative aspect-video overflow-hidden rounded-xl bg-black shadow-2xl shadow-black ring-1 ring-white/10">
+        <div className="relative aspect-video overflow-hidden rounded-xl bg-black">
           {loading && (
             <div className="absolute inset-0 flex items-center justify-center" role="status" aria-label="Loading trailer">
-              <Loader2 className="h-10 w-10 animate-spin text-brand" aria-hidden="true" />
+              <Loader2 className="h-10 w-10 animate-spin text-ticket" aria-hidden="true" />
             </div>
           )}
 
           {!loading && error && (
             <div role="alert" className="absolute inset-0 flex flex-col items-center justify-center gap-2 px-6 text-center">
-              <Film className="h-10 w-10 text-brand" aria-hidden="true" />
+              <Film className="h-10 w-10 text-rose" aria-hidden="true" />
               <p className="font-semibold">Couldn't load the trailer</p>
-              <p className="text-sm text-white/60">{error}</p>
+              <p className="text-haze">{error}</p>
             </div>
           )}
 
           {!loading && !error && !video && (
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 px-6 text-center">
-              <Film className="h-10 w-10 text-white/40" aria-hidden="true" />
+              <Film className="h-10 w-10 text-haze" aria-hidden="true" />
               <p className="font-semibold">No trailer available</p>
-              <p className="text-sm text-white/60">TMDB doesn't have a trailer for this title yet.</p>
+              <p className="text-haze">TMDB doesn't have one for this title yet.</p>
             </div>
           )}
 
@@ -133,7 +136,6 @@ export default function TrailerModal() {
           )}
         </div>
 
-        <p className="mt-3 truncate text-center text-sm font-medium text-white/80">{trailer.title}</p>
       </div>
     </div>
   );

@@ -1,17 +1,31 @@
 import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { Calendar, Check, Clock, Play, Plus, Star, Tv } from 'lucide-react';
+import { Bookmark, BookmarkCheck, Play } from 'lucide-react';
+import Carousel from '../components/Carousel';
 import LazyImage from '../components/LazyImage';
 import LoadingSkeleton from '../components/LoadingSkeleton';
 import ErrorMessage from '../components/ErrorMessage';
 import MovieRow from '../components/MovieRow';
+import TicketStub from '../components/TicketStub';
 import useFetch from '../hooks/useFetch';
 import usePageTitle from '../hooks/usePageTitle';
 import { useMyList } from '../context/MyListContext';
 import { useRecentlyViewed } from '../context/RecentlyViewedContext';
 import { useTrailer } from '../context/TrailerContext';
 import { getDetails } from '../services/tmdb';
-import { formatDate, formatRuntime, getRating, getReleaseDate, getTitle, getYear, imageUrl } from '../utils/helpers';
+import {
+  backdropSrcSet,
+  formatDate,
+  formatRuntime,
+  getLanguageName,
+  getRating,
+  getReleaseDate,
+  getTitle,
+  getYear,
+  imageUrl,
+  posterSrcSet,
+  toIsoDate,
+} from '../utils/helpers';
 import type { MediaType } from '../types/tmdb';
 
 interface Fact {
@@ -40,13 +54,13 @@ export default function Details({ mediaType }: { mediaType: MediaType }) {
 
   if (error) {
     return (
-      <main className="flex min-h-[70vh] flex-col items-center justify-center pt-20">
+      <main className="flex min-h-[70vh] flex-col items-center justify-center">
         <ErrorMessage
           title={mediaType === 'tv' ? "Couldn't load this show" : "Couldn't load this movie"}
           message={error}
           onRetry={refetch}
         />
-        <Link to="/" className="btn btn-secondary mt-2">Back to Home</Link>
+        <Link to="/" className="btn btn-secondary mt-2">Go to the home page</Link>
       </main>
     );
   }
@@ -63,6 +77,9 @@ export default function Details({ mediaType }: { mediaType: MediaType }) {
   const similar = details.similar?.results || [];
   const recommendations = details.recommendations?.results || [];
   const browsePath = isTV ? '/tv' : '/movies';
+  // An end time only makes sense for a movie you could start now.
+  const released = Boolean(details.release_date && details.release_date <= toIsoDate(new Date()));
+  const runtime = !isTV && released ? details.runtime : null;
 
   const length = isTV
     ? details.number_of_seasons
@@ -72,9 +89,9 @@ export default function Details({ mediaType }: { mediaType: MediaType }) {
 
   const allFacts: (Fact | null)[] = [
     { label: isTV ? 'First aired' : 'Release date', value: formatDate(getReleaseDate(details)) },
-    isTV ? { label: 'Episodes', value: details.number_of_episodes } : { label: 'Runtime', value: formatRuntime(details.runtime) },
+    isTV ? { label: 'Episodes', value: details.number_of_episodes } : null,
     { label: 'Status', value: details.status },
-    { label: 'Language', value: details.original_language ? details.original_language.toUpperCase() : null },
+    { label: 'Original language', value: getLanguageName(details.original_language) },
     isTV ? { label: 'Network', value: details.networks?.map((network) => network.name).join(', ') } : null,
     isTV ? { label: 'Created by', value: details.created_by?.map((person) => person.name).join(', ') } : null,
   ];
@@ -83,156 +100,135 @@ export default function Details({ mediaType }: { mediaType: MediaType }) {
 
   return (
     <main>
-      {/* ---------- Backdrop + main info ---------- */}
-      <section className="relative isolate overflow-hidden">
+      <div className="page-x pt-2 sm:pt-6">
         {details.backdrop_path && (
           <LazyImage
             src={imageUrl(details.backdrop_path, 'w1280')}
+            srcSet={backdropSrcSet(details.backdrop_path)}
+            sizes="(min-width: 1440px) 1344px, 100vw"
             alt=""
-            className="absolute inset-0 -z-10"
-            imgClassName="object-top opacity-60"
+            className="-mx-4 aspect-video max-h-[26rem] sm:mx-0 sm:w-full sm:rounded-2xl"
+            imgClassName="object-[50%_25%]"
             loading="eager"
+            fetchpriority="high"
           />
         )}
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-surface via-surface/80 to-surface/30" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-surface via-surface/40 to-black/50" />
 
-        <div className="page-x grid gap-8 pb-12 pt-28 sm:pt-36 md:grid-cols-[260px,1fr] md:gap-10 lg:grid-cols-[300px,1fr]">
-          <div className="mx-auto w-44 sm:w-56 md:w-full">
-            <LazyImage
-              src={imageUrl(details.poster_path, 'w500')}
-              alt={`${title} poster`}
-              className="aspect-[2/3] rounded-xl shadow-2xl shadow-black ring-1 ring-white/10"
-              loading="eager"
-            />
-          </div>
+        <div className="mt-6 grid gap-x-10 gap-y-8 sm:mt-8 md:grid-cols-[13rem_minmax(0,1fr)] lg:grid-cols-[16rem_minmax(0,1fr)]">
+          <LazyImage
+            src={imageUrl(details.poster_path, 'w500')}
+            srcSet={posterSrcSet(details.poster_path)}
+            sizes="16rem"
+            alt=""
+            className="hidden aspect-[2/3] self-start rounded-xl md:block"
+            loading="eager"
+          />
 
-          <div className="space-y-5">
+          <div className="space-y-6">
             <div>
-              <h1 className="font-display text-5xl leading-none tracking-wide sm:text-6xl lg:text-7xl">{title}</h1>
-              {details.tagline && <p className="mt-2 text-base italic text-white/60">{details.tagline}</p>}
-            </div>
-
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-white/80">
-              {rating && (
-                <span className="flex items-center gap-1.5 font-semibold text-emerald-400">
-                  <Star className="h-4 w-4" fill="currentColor" aria-hidden="true" />
-                  {rating}
-                  <span className="font-normal text-white/50">
-                    ({(details.vote_count || 0).toLocaleString()} votes)
+              <h1 className="page-title lg:text-6xl">{title}</h1>
+              <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-lg text-haze">
+                <span>{getYear(details)}</span>
+                {length && <span>{length}</span>}
+                {rating && (
+                  <span>
+                    Rated <span className="font-semibold text-chalk">{rating}</span> by{' '}
+                    {(details.vote_count || 0).toLocaleString()} people
                   </span>
-                </span>
-              )}
-              <span className="flex items-center gap-1.5">
-                <Calendar className="h-4 w-4 text-white/50" aria-hidden="true" />
-                {getYear(details)}
-              </span>
-              {length && (
-                <span className="flex items-center gap-1.5">
-                  {isTV ? <Tv className="h-4 w-4 text-white/50" aria-hidden="true" /> : <Clock className="h-4 w-4 text-white/50" aria-hidden="true" />}
-                  {length}
-                </span>
-              )}
+                )}
+              </p>
             </div>
 
-            {genres.length > 0 && (
-              <ul className="flex flex-wrap gap-2" aria-label="Genres">
-                {genres.map((genre) => (
-                  <li key={genre.id}>
-                    <Link
-                      to={`${browsePath}?genre=${genre.id}`}
-                      className="inline-block rounded-full border border-white/20 bg-white/5 px-3 py-1 text-xs font-medium text-white/80 transition hover:border-brand hover:bg-brand/20 hover:text-white"
-                    >
-                      {genre.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            )}
-
-            <p className="max-w-3xl text-base leading-relaxed text-white/85">
+            <p className="max-w-[68ch] text-lg leading-relaxed">
               {details.overview || 'No overview is available for this title yet.'}
             </p>
 
             <div className="flex flex-wrap gap-3">
               <button type="button" onClick={() => openTrailer(details, mediaType)} className="btn btn-primary">
                 <Play className="h-5 w-5" fill="currentColor" aria-hidden="true" />
-                Watch Trailer
+                Watch trailer
               </button>
               <button
                 type="button"
                 onClick={() => toggle(details, mediaType)}
                 aria-pressed={saved}
-                className={`btn ${saved ? 'btn-brand' : 'btn-secondary'}`}
+                aria-label={saved ? `Remove ${title} from My List` : `Add ${title} to My List`}
+                className="btn btn-secondary"
               >
-                {saved ? <Check className="h-5 w-5" aria-hidden="true" /> : <Plus className="h-5 w-5" aria-hidden="true" />}
+                {saved ? (
+                  <BookmarkCheck className="h-5 w-5 text-ticket" aria-hidden="true" />
+                ) : (
+                  <Bookmark className="h-5 w-5" aria-hidden="true" />
+                )}
                 {saved ? 'In My List' : 'Add to My List'}
               </button>
             </div>
 
-            {facts.length > 0 && (
-              <dl className="grid max-w-3xl grid-cols-2 gap-x-6 gap-y-4 border-t border-white/10 pt-5 text-sm sm:grid-cols-3">
+            <div className={runtime ? 'ticket' : 'rounded-2xl bg-velvet-raised'}>
+              <dl className="grid grid-cols-2 content-center gap-x-6 gap-y-5 p-6 sm:grid-cols-3 sm:p-7">
                 {facts.map((fact) => (
                   <div key={fact.label}>
-                    <dt className="text-xs uppercase tracking-wider text-white/40">{fact.label}</dt>
-                    <dd className="mt-0.5 font-medium text-white/90">{fact.value}</dd>
+                    <dt className="text-sm text-haze">{fact.label}</dt>
+                    <dd className="mt-0.5 font-semibold">{fact.value}</dd>
                   </div>
                 ))}
+                {genres.length > 0 && (
+                  <div className="col-span-full">
+                    <dt className="text-sm text-haze">{genres.length === 1 ? 'Genre' : 'Genres'}</dt>
+                    <dd className="mt-0.5 flex flex-wrap gap-x-5 gap-y-1 font-semibold">
+                      {genres.map((genre) => (
+                        <Link key={genre.id} to={`${browsePath}?genre=${genre.id}`} className="link">
+                          {genre.name}
+                        </Link>
+                      ))}
+                    </dd>
+                  </div>
+                )}
               </dl>
-            )}
+              {runtime ? <TicketStub runtime={runtime} /> : null}
+            </div>
           </div>
         </div>
-      </section>
+      </div>
 
-      {/* ---------- Cast ---------- */}
-      {cast.length > 0 && (
-        <section className="py-4" aria-label="Cast">
-          <h2 className="page-x mb-1 text-lg font-bold sm:text-xl md:text-2xl">Cast</h2>
-          <ul className="no-scrollbar flex gap-4 overflow-x-auto px-4 py-4 sm:px-8 lg:px-14">
+      <div className="mt-12 space-y-10 lg:mt-16 lg:space-y-14">
+        {cast.length > 0 && (
+          <Carousel title="Cast" count={cast.length}>
             {cast.map((person) => (
               <li key={`${person.id}-${person.credit_id || person.character}`} className="w-28 shrink-0 sm:w-32">
                 <LazyImage
                   src={imageUrl(person.profile_path, 'w185')}
-                  alt={person.name}
-                  className="aspect-[2/3] rounded-lg ring-1 ring-white/10"
+                  alt=""
+                  className="aspect-[4/5] rounded-lg"
                 />
-                <p className="mt-2 truncate text-sm font-semibold" title={person.name}>{person.name}</p>
-                {person.character && (
-                  <p className="truncate text-xs text-white/50" title={person.character}>{person.character}</p>
-                )}
+                <p className="mt-2 font-semibold leading-snug">{person.name}</p>
+                {person.character && <p className="line-clamp-2 text-sm text-haze">{person.character}</p>}
               </li>
             ))}
-          </ul>
-        </section>
-      )}
+          </Carousel>
+        )}
 
-      {/* ---------- Seasons (TV only) ---------- */}
-      {isTV && seasons.length > 0 && (
-        <section className="py-4" aria-label="Seasons">
-          <h2 className="page-x mb-1 text-lg font-bold sm:text-xl md:text-2xl">Seasons</h2>
-          <ul className="no-scrollbar flex gap-4 overflow-x-auto px-4 py-4 sm:px-8 lg:px-14">
+        {isTV && seasons.length > 0 && (
+          <Carousel title="Seasons" count={seasons.length}>
             {seasons.map((season) => (
               <li key={season.id} className="w-36 shrink-0 sm:w-40">
                 <LazyImage
                   src={imageUrl(season.poster_path, 'w342')}
-                  alt={`${season.name} poster`}
-                  className="aspect-[2/3] rounded-lg ring-1 ring-white/10"
+                  alt=""
+                  className="aspect-[2/3] rounded-lg"
                 />
-                <p className="mt-2 truncate text-sm font-semibold">{season.name}</p>
-                <p className="text-xs text-white/50">
+                <p className="mt-2 font-semibold leading-snug">{season.name}</p>
+                <p className="text-sm text-haze">
                   {season.episode_count} episode{season.episode_count === 1 ? '' : 's'}
-                  {season.air_date ? ` • ${season.air_date.slice(0, 4)}` : ''}
+                  {season.air_date ? `, ${season.air_date.slice(0, 4)}` : ''}
                 </p>
               </li>
             ))}
-          </ul>
-        </section>
-      )}
+          </Carousel>
+        )}
 
-      {/* ---------- Similar + recommendations ---------- */}
-      <div className="space-y-2">
-        <MovieRow title={isTV ? 'More Shows Like This' : 'More Like This'} items={similar} mediaType={mediaType} />
-        <MovieRow title="Recommended for You" items={recommendations} mediaType={mediaType} />
+        <MovieRow title={isTV ? 'Similar shows' : 'Similar movies'} items={similar} mediaType={mediaType} />
+        <MovieRow title={`If you like ${title}`} items={recommendations} mediaType={mediaType} />
       </div>
     </main>
   );

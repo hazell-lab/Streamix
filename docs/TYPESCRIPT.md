@@ -52,11 +52,10 @@ Each component describes its props with an interface. Optional props (`?`) get d
 interface MovieCardProps {
   item: MediaItem;
   mediaType?: MediaType;
-  variant?: 'backdrop' | 'poster';
-  progress?: number;
+  showType?: boolean;
 }
 
-export default function MovieCard({ item, mediaType = 'movie', variant = 'backdrop', progress }: MovieCardProps) {
+export default function MovieCard({ item, mediaType = 'movie', showType = false }: MovieCardProps) {
 ```
 
 `LazyImage` reuses React's built-in `<img>` types and changes only what it needs, using the `Omit` utility type:
@@ -76,8 +75,8 @@ A generic lets one function work with many types while keeping them connected. `
 // src/hooks/useFetch.ts
 export default function useFetch<T>(fetcher: (() => Promise<T>) | null, deps: DependencyList = []): UseFetchResult<T>
 
-// In Hero.tsx, `data` is inferred as MediaItem[] | null. No annotation needed.
-const { data } = useFetch(() => getTrending('all', 'day'), []);
+// In ComingSoon.tsx, `data` is inferred as MediaItem[] | null. No annotation needed.
+const { data } = useFetch(getUpcomingMovies, []);
 ```
 
 The same idea is used in `useLocalStorage<T>`, `useDebounce<T>`, the API helper `request<T>()` in `tmdb.ts`, and `uniqueById<T extends { id: number }>()`, which only accepts objects that have an `id`.

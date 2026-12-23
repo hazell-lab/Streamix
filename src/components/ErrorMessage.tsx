@@ -18,14 +18,14 @@ export default function ErrorMessage({
   return (
     <div
       role="alert"
-      className={`flex flex-col items-center justify-center text-center ${
-        compact ? 'gap-2 py-6' : 'gap-4 py-16'
+      className={`page-x flex flex-col items-start ${
+        compact ? 'gap-3 py-6' : 'gap-4 py-12'
       } ${className}`}
     >
-      <AlertTriangle className={compact ? 'h-7 w-7 text-brand' : 'h-12 w-12 text-brand'} aria-hidden="true" />
-      <div className="max-w-md space-y-1 px-4">
-        <h3 className={compact ? 'text-base font-semibold' : 'text-xl font-bold'}>{title}</h3>
-        <p className="text-sm text-white/60">{message}</p>
+      <AlertTriangle className={compact ? 'h-6 w-6 text-rose' : 'h-10 w-10 text-rose'} aria-hidden="true" />
+      <div className="max-w-md space-y-1">
+        <h3 className={compact ? 'text-base font-semibold' : 'section-title'}>{title}</h3>
+        <p className="text-haze">{message}</p>
       </div>
       {onRetry && (
         <button type="button" onClick={onRetry} className="btn btn-secondary">
