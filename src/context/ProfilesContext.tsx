@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
 import useLocalStorage from '../hooks/useLocalStorage';
 import { AVATAR_IDS } from '../utils/avatars';
+import { MAIN_ID, deleteProfileData } from '../utils/profileData';
 import type { Profile } from '../types/profile';
 
 interface ProfilesContextValue {
@@ -20,8 +21,6 @@ const ACTIVE_KEY = 'streamix:active-profile';
 export const MAX_PROFILES = 5;
 export const NAME_LENGTH = 16;
 
-// The first profile always exists, so there is always someone to watch as.
-export const MAIN_ID = 'main';
 const MAIN_PROFILE: Profile = { id: MAIN_ID, name: 'Me', avatar: 'premiere' };
 
 function isProfile(value: unknown): value is Profile {
@@ -78,6 +77,7 @@ export function ProfilesProvider({ children }: { children: ReactNode }) {
     (id: string) => {
       if (id === MAIN_ID) return;
       setStored((previous: unknown) => readProfiles(previous).filter((profile) => profile.id !== id));
+      deleteProfileData(id);
     },
     [setStored],
   );

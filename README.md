@@ -20,6 +20,7 @@ A cinematic, Netflix-inspired streaming UI built with **React, TypeScript, Vite 
 - **Movies & TV Shows pages** – curated rows plus genre filtering and sorting, both stored in the URL (e.g. `/movies?genre=28&sort=vote_average.desc`) so links can be shared, with pagination
 - **Player** (`/watch/movie/:id`, `/watch/tv/:id`) – full-window player with its own play, skip, progress, volume and full-screen controls, plus keyboard shortcuts (Space or K, arrows, M, F). It plays trailers through YouTube's player API
 - **Continue Watching** – remembers where you stopped in each title, resumes from there, and clears a title once you finish it
+- **Profiles** – a "Who's watching?" screen at the start of each visit; up to five profiles, each with its own picture, My List, Continue Watching and Recently Viewed
 - **My List** – add/remove titles, persisted in LocalStorage and kept in sync across open tabs
 - **Trailer modal** – YouTube trailer from TMDB; closes with the X button, a click outside, or `Esc`; keeps keyboard focus inside while open and returns it to the button that opened it
 - **Extras** – Recently Viewed row, toast notifications, scroll-to-top button, 404 page, page fade transitions, custom scrollbar
@@ -39,9 +40,9 @@ A cinematic, Netflix-inspired streaming UI built with **React, TypeScript, Vite 
 | Axios | HTTP client |
 | TMDB API | Movie and TV data |
 | Lucide React | Icons |
-| LocalStorage | My List, Recently Viewed and watch progress |
+| LocalStorage | Profiles, and each one's My List, Recently Viewed and watch progress |
 | ESLint 9 | Linting (React + Hooks rules) |
-| Vitest + React Testing Library | Unit, hook and component tests (44 tests) |
+| Vitest + React Testing Library | Unit, hook and component tests (49 tests) |
 
 ## Installation
 
@@ -99,9 +100,9 @@ Streamix/
 │   ├── assets/              # placeholder image used as a fallback
 │   ├── components/          # Navbar, Hero, MovieRow, MovieCard, MovieGrid, TrailerModal,
 │   │                        # SearchBar, LoadingSkeleton, ErrorMessage, Footer, GenreFilter, ...
-│   ├── context/             # MyList, RecentlyViewed, WatchProgress, Toast and Trailer providers
+│   ├── context/             # Profiles, MyList, RecentlyViewed, WatchProgress, Toast and Trailer providers
 │   ├── hooks/               # useFetch, useDebounce, useLocalStorage, useYouTubePlayer, ...
-│   ├── pages/               # Home, Movies, TVShows, Details, Watch, Person, Pick, Search, ...
+│   ├── pages/               # Home, Movies, TVShows, Profiles, Details, Watch, Person, Pick, Search, ...
 │   ├── services/tmdb.ts     # every TMDB request lives here
 │   ├── types/tmdb.ts        # shared types: MediaItem, MediaDetails, ListItem, ...
 │   ├── utils/helpers.ts     # image URLs, formatting, small pure functions

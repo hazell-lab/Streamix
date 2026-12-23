@@ -11,9 +11,9 @@ import { WatchProgressProvider } from '../src/context/WatchProgressContext';
 import { TrailerProvider } from '../src/context/TrailerContext';
 import type { MediaItem } from '../src/types/tmdb';
 
-function AllProviders({ children }: { children: ReactNode }) {
+function AllProviders({ children, path }: { children: ReactNode; path: string }) {
   return (
-    <MemoryRouter>
+    <MemoryRouter initialEntries={[path]}>
       <ToastProvider>
         <ProfilesProvider>
           <MyListProvider>
@@ -29,8 +29,8 @@ function AllProviders({ children }: { children: ReactNode }) {
   );
 }
 
-export function renderWithProviders(ui: ReactElement) {
-  return render(ui, { wrapper: AllProviders });
+export function renderWithProviders(ui: ReactElement, path = '/') {
+  return render(ui, { wrapper: ({ children }) => <AllProviders path={path}>{children}</AllProviders> });
 }
 
 // Sample TMDB data shared by several tests.

@@ -8,6 +8,7 @@ import ScrollToTop from './components/ScrollToTop';
 import MissingApiKey from './components/MissingApiKey';
 import LoadingSkeleton from './components/LoadingSkeleton';
 import Home from './pages/Home';
+import { useProfiles } from './context/ProfilesContext';
 import { hasApiKey } from './services/tmdb';
 
 // Home is the landing page, so it ships in the main bundle. Every other page is
@@ -33,10 +34,12 @@ function PageFallback() {
 
 export default function App() {
   const location = useLocation();
+  const { active } = useProfiles();
 
   if (!hasApiKey) return <MissingApiKey />;
 
-  if (location.pathname === '/profiles') {
+  // Every visit starts by asking who is watching, whatever page it starts on.
+  if (!active || location.pathname === '/profiles') {
     return (
       <Suspense fallback={<div className="h-screen bg-surface" />}>
         <Profiles />

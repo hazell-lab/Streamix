@@ -1,10 +1,11 @@
 import { useState, type FormEvent } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { Pencil, Plus } from 'lucide-react';
 import Avatar from '../components/Avatar';
-import { MAIN_ID, MAX_PROFILES, NAME_LENGTH, useProfiles } from '../context/ProfilesContext';
+import { MAX_PROFILES, NAME_LENGTH, useProfiles } from '../context/ProfilesContext';
 import usePageTitle from '../hooks/usePageTitle';
 import { AVATAR_IDS, AVATAR_LABELS } from '../utils/avatars';
+import { MAIN_ID } from '../utils/profileData';
 import type { Profile } from '../types/profile';
 
 const tileClass = 'group flex w-28 flex-col items-center gap-3 rounded-lg outline-none sm:w-36 lg:w-40';
@@ -17,7 +18,8 @@ const nameClass =
 export default function Profiles() {
   const { profiles, choose, add, update, remove } = useProfiles();
   const navigate = useNavigate();
-  const [managing, setManaging] = useState(false);
+  const location = useLocation();
+  const [managing, setManaging] = useState(location.state?.manage === true);
   const [editing, setEditing] = useState<Profile | 'new' | null>(null);
 
   const title = editing === 'new' ? 'Add a profile' : editing ? 'Edit profile' : managing ? 'Manage profiles' : "Who's watching?";
@@ -29,7 +31,8 @@ export default function Profiles() {
       return;
     }
     choose(profile.id);
-    navigate('/');
+    // Someone who followed a link to a movie goes on to that movie.
+    if (location.pathname === '/profiles') navigate('/');
   };
 
   return (

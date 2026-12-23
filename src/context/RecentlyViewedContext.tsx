@@ -1,7 +1,8 @@
 import { createContext, useCallback, useContext, useMemo, type ReactNode } from 'react';
-import useLocalStorage from '../hooks/useLocalStorage';
+import useProfileStorage from '../hooks/useProfileStorage';
 import { useToast } from './ToastContext';
 import { isListItem, toListItem } from '../utils/helpers';
+import { PROFILE_KEYS } from '../utils/profileData';
 import type { ListItem, MediaItem, MediaType } from '../types/tmdb';
 
 interface RecentlyViewedContextValue {
@@ -11,11 +12,10 @@ interface RecentlyViewedContextValue {
 }
 
 const RecentlyViewedContext = createContext<RecentlyViewedContextValue | null>(null);
-const STORAGE_KEY = 'streamix:recently-viewed';
 const MAX_ITEMS = 20;
 
 export function RecentlyViewedProvider({ children }: { children: ReactNode }) {
-  const [stored, setStored] = useLocalStorage<unknown>(STORAGE_KEY, []);
+  const [stored, setStored] = useProfileStorage(PROFILE_KEYS.recentlyViewed);
   const { showToast } = useToast();
 
   const items = useMemo(() => (Array.isArray(stored) ? stored.filter(isListItem) : []), [stored]);
