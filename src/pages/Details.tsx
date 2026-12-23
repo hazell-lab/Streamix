@@ -96,13 +96,16 @@ export default function Details({ mediaType }: { mediaType: MediaType }) {
       {/* ---------- Backdrop + main info ---------- */}
       <section className="relative isolate overflow-hidden">
         {details.backdrop_path && (
-          <LazyImage
-            src={imageUrl(details.backdrop_path, 'w1280')}
-            alt=""
-            className="absolute inset-0 -z-10"
-            imgClassName="object-top opacity-60"
-            loading="eager"
-          />
+          // The wrapper does the positioning: LazyImage is always `relative` itself.
+          <div className="absolute inset-0 -z-10">
+            <LazyImage
+              src={imageUrl(details.backdrop_path, 'w1280')}
+              alt=""
+              className="h-full"
+              imgClassName="object-top opacity-60 animate-settle"
+              loading="eager"
+            />
+          </div>
         )}
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-surface via-surface/80 to-surface/30" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-surface via-surface/40 to-black/50" />
@@ -203,15 +206,17 @@ export default function Details({ mediaType }: { mediaType: MediaType }) {
           <ul className="no-scrollbar flex gap-4 overflow-x-auto px-4 py-4 sm:px-8 lg:px-14">
             {cast.map((person) => (
               <li key={`${person.id}-${person.credit_id || person.character}`} className="w-28 shrink-0 sm:w-32">
-                <LazyImage
-                  src={imageUrl(person.profile_path, 'w185')}
-                  alt={person.name}
-                  className="aspect-[2/3] rounded-lg ring-1 ring-white/10"
-                />
-                <p className="mt-2 truncate text-sm font-semibold" title={person.name}>{person.name}</p>
-                {person.character && (
-                  <p className="truncate text-xs text-white/50" title={person.character}>{person.character}</p>
-                )}
+                <Link to={`/person/${person.id}`} className="group block rounded-lg">
+                  <LazyImage
+                    src={imageUrl(person.profile_path, 'w185')}
+                    alt=""
+                    className="aspect-[2/3] rounded-lg ring-1 ring-white/10 transition duration-200 group-hover:ring-2 group-hover:ring-white/70"
+                  />
+                  <p className="mt-2 truncate text-sm font-semibold" title={person.name}>{person.name}</p>
+                  {person.character && (
+                    <p className="truncate text-xs text-white/50" title={person.character}>{person.character}</p>
+                  )}
+                </Link>
               </li>
             ))}
           </ul>

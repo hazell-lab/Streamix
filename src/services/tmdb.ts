@@ -6,10 +6,11 @@ import type {
   MediaItem,
   MediaType,
   PagedResults,
+  PersonDetails,
   SortOption,
   Video,
 } from '../types/tmdb';
-import { toIsoDate } from '../utils/helpers';
+import { toIsoDate, uniqueById } from '../utils/helpers';
 
 const API_KEY = import.meta.env.VITE_TMDB_API_KEY;
 
@@ -127,6 +128,9 @@ export async function getDetails(type: MediaType, id: string | number): Promise<
   };
 }
 
+export const getPerson = (id: string) =>
+  request<PersonDetails>(`/person/${id}`, { append_to_response: 'combined_credits' });
+
 export async function getVideos(type: MediaType, id: number): Promise<Video[]> {
   const data = await request<{ results?: Video[] }>(`/${type}/${id}/videos`);
   return data.results || [];
@@ -184,6 +188,25 @@ export async function discoverMedia(
     total_results: data.total_results || 0,
     results: tag(data.results, type),
   };
+}
+
+// Up to 60 well-rated movies in any of the given genres ("28|12").
+export async function getMoviesForMood(genres: string, maxMinutes: number | null): Promise<MediaItem[]> {
+  const pages = await Promise.all(
+    [1, 2, 3].map((page) =>
+      request<PagedResults<MediaItem>>('/discover/movie', {
+        with_genres: genres,
+        'with_runtime.gte': 60,
+        'with_runtime.lte': maxMinutes ?? undefined,
+        'vote_average.gte': 6.8,
+        'vote_count.gte': 500,
+        sort_by: 'popularity.desc',
+        page,
+        include_adult: false,
+      }),
+    ),
+  );
+  return uniqueById(tag(pages.flatMap((page) => page.results), 'movie'));
 }
 
 /* ---------- Search ---------- */

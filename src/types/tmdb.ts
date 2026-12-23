@@ -75,6 +75,18 @@ interface NamedEntity {
   name: string;
 }
 
+export interface PersonDetails {
+  id: number;
+  name: string;
+  biography?: string;
+  birthday?: string | null;
+  deathday?: string | null;
+  place_of_birth?: string | null;
+  profile_path: string | null;
+  known_for_department?: string;
+  combined_credits?: { cast?: MediaItem[]; crew?: MediaItem[] };
+}
+
 // The full details page response (with videos, credits, similar and
 // recommendations appended in the same request).
 export interface MediaDetails extends MediaItem {

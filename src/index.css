@@ -55,6 +55,7 @@
   *,
   *::before,
   *::after {
+    animation-delay: 0ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
@@ -63,6 +64,17 @@
 }
 
 @layer components {
+  /* The line under the current page grows from the left. */
+  .nav-link::after {
+    content: '';
+    @apply absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 rounded bg-brand transition-transform duration-300;
+  }
+
+  .nav-link:hover::after,
+  .nav-link[aria-current='page']::after {
+    @apply scale-x-100;
+  }
+
   .page-x {
     @apply px-4 sm:px-8 lg:px-14;
   }

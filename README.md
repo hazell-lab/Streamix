@@ -10,16 +10,19 @@ A cinematic, Netflix-inspired streaming UI built with **React, TypeScript, Vite 
 
 ## Features
 
-- **Home** – transparent navbar that turns solid on scroll, a random trending hero banner, and horizontal rows: Trending Now, Popular Movies, Top Rated, Now Playing, Upcoming, Popular TV Shows
+- **Home** – transparent navbar that turns solid on scroll, a trending slideshow you can pause, and horizontal rows: Trending Now, Popular Movies, Top Rated, Now Playing, Upcoming, Popular TV Shows
 - **Smooth carousels** – left/right arrows, smooth scrolling, arrows appear only when there is more to scroll
 - **Movie cards** – hover-to-enlarge animation, play trailer, add to My List, details button, lazy-loaded images with fallbacks
 - **Details pages** (`/movie/:id`, `/tv/:id`) – backdrop, poster, rating, runtime/seasons, genres, cast, trailer, similar and recommended titles
+- **Pick for me** (`/pick`) – choose a mood and how much time you have, and get three well-rated movies
+- **Actor pages** (`/person/:id`) – photo, biography and best-known titles, linked from every cast list
 - **Search** – debounced multi-search (movies + TV), loading skeletons, empty state, error handling, "Load more", shareable `?q=` URLs
 - **Movies & TV Shows pages** – curated rows plus genre filtering and sorting, both stored in the URL (e.g. `/movies?genre=28&sort=vote_average.desc`) so links can be shared, with pagination
 - **My List** – add/remove titles, persisted in LocalStorage and kept in sync across open tabs
 - **Trailer modal** – YouTube trailer from TMDB; closes with the X button, a click outside, or `Esc`; keeps keyboard focus inside while open and returns it to the button that opened it
 - **Extras** – Recently Viewed row, Continue Watching (mock) row, toast notifications, scroll-to-top button, 404 page, page fade transitions, custom scrollbar
 - **Responsive** – desktop, laptop, tablet and mobile, with a mobile menu
+- **Motion** – banner pictures drift and cross-fade, rows slide in the first time you reach them, and picks are dealt like cards; all of it stops when the OS "reduce motion" setting is on
 - **Fast first load** – every page except Home is code-split with `React.lazy`, so it is only downloaded when visited
 - **Accessible** – ARIA labels, visible focus states, `Esc` closes menus and dialogs, and animations switch off when the OS "reduce motion" setting is on
 
@@ -36,7 +39,7 @@ A cinematic, Netflix-inspired streaming UI built with **React, TypeScript, Vite 
 | Lucide React | Icons |
 | LocalStorage | My List + Recently Viewed |
 | ESLint 9 | Linting (React + Hooks rules) |
-| Vitest + React Testing Library | Unit, hook and component tests (36 tests) |
+| Vitest + React Testing Library | Unit, hook and component tests (39 tests) |
 
 ## Installation
 
@@ -96,7 +99,7 @@ Streamix/
 │   │                        # SearchBar, LoadingSkeleton, ErrorMessage, Footer, GenreFilter, ...
 │   ├── context/             # MyList, RecentlyViewed, Toast and Trailer providers
 │   ├── hooks/               # useFetch, useDebounce, useLocalStorage, useDiscover, ...
-│   ├── pages/               # Home, Movies, TVShows, Details, Search, MyList, NotFound
+│   ├── pages/               # Home, Movies, TVShows, Details, Person, Pick, Search, ...
 │   ├── services/tmdb.ts     # every TMDB request lives here
 │   ├── types/tmdb.ts        # shared types: MediaItem, MediaDetails, ListItem, ...
 │   ├── utils/helpers.ts     # image URLs, formatting, small pure functions
@@ -138,7 +141,6 @@ The workflow builds with `--base=/<repo name>/` and the router reads that base p
 
 - User accounts and cloud-synced lists
 - Infinite scroll instead of "Load more"
-- Actor pages and "watch providers" info
 - Keyboard navigation inside carousels
 - PWA / offline support
 

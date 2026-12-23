@@ -16,6 +16,7 @@ export default function Footer() {
           <Link to="/" className="transition hover:text-white">Home</Link>
           <Link to="/movies" className="transition hover:text-white">Movies</Link>
           <Link to="/tv" className="transition hover:text-white">TV Shows</Link>
+          <Link to="/pick" className="transition hover:text-white">Pick for me</Link>
           <Link to="/my-list" className="transition hover:text-white">My List</Link>
           <Link to="/search" className="transition hover:text-white">Search</Link>
         </nav>
