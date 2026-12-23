@@ -3,7 +3,18 @@ import { Check, Info, Play, Plus, Star } from 'lucide-react';
 import LazyImage from './LazyImage';
 import { useMyList } from '../context/MyListContext';
 import { useTrailer } from '../context/TrailerContext';
-import { getMediaType, getRating, getTitle, getYear, imageUrl } from '../utils/helpers';
+import {
+  CARD_BACKDROP_WIDTHS,
+  GRID_IMAGE_SIZES,
+  POSTER_WIDTHS,
+  ROW_IMAGE_SIZES,
+  getMediaType,
+  getRating,
+  getTitle,
+  getYear,
+  imageSrcSet,
+  imageUrl,
+} from '../utils/helpers';
 import type { MediaItem, MediaType } from '../types/tmdb';
 
 export type CardVariant = 'backdrop' | 'poster';
@@ -40,6 +51,8 @@ export default function MovieCard({ item, mediaType = 'movie', variant = 'backdr
         <Link to={detailsPath} aria-label={`View details for ${title}`} className="block">
           <LazyImage
             src={src}
+            srcSet={imageSrcSet(imagePath, isPoster ? POSTER_WIDTHS : CARD_BACKDROP_WIDTHS)}
+            sizes={isPoster ? GRID_IMAGE_SIZES : ROW_IMAGE_SIZES}
             alt={`${title} ${isPoster ? 'poster' : 'backdrop'}`}
             className={isPoster ? 'aspect-[2/3]' : 'aspect-video'}
           />

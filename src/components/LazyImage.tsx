@@ -9,7 +9,7 @@ interface LazyImageProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, 'src'
   imgClassName?: string;
 }
 
-function LazyImageInner({ src, alt, className = '', imgClassName = '', ...rest }: LazyImageProps) {
+function LazyImageInner({ src, alt, className = '', imgClassName = '', srcSet, sizes, ...rest }: LazyImageProps) {
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
   const finalSrc = !src || failed ? placeholder : src;
@@ -18,6 +18,9 @@ function LazyImageInner({ src, alt, className = '', imgClassName = '', ...rest }
     <div className={`relative overflow-hidden bg-surface-card ${className}`}>
       {!loaded && <div className="skeleton absolute inset-0 rounded-none" aria-hidden="true" />}
       <img
+        // Drop the srcset when showing the placeholder, or it would override it.
+        srcSet={finalSrc === src ? srcSet : undefined}
+        sizes={sizes}
         src={finalSrc}
         alt={alt}
         loading="lazy"

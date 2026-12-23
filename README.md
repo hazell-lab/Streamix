@@ -36,7 +36,7 @@ A cinematic, Netflix-inspired streaming UI built with **React, TypeScript, Vite 
 | Lucide React | Icons |
 | LocalStorage | My List + Recently Viewed |
 | ESLint 9 | Linting (React + Hooks rules) |
-| Vitest + React Testing Library | Unit, hook and component tests (34 tests) |
+| Vitest + React Testing Library | Unit, hook and component tests (36 tests) |
 
 ## Installation
 

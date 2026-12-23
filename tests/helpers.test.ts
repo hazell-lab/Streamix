@@ -7,10 +7,12 @@ import {
   getRating,
   getTitle,
   getYear,
+  imageSrcSet,
   imageUrl,
   isListItem,
   pickTrailer,
   pseudoProgress,
+  toIsoDate,
   toListItem,
   uniqueById,
 } from '../src/utils/helpers';
@@ -102,4 +104,15 @@ test('getErrorMessage reads Error messages and falls back for anything else', ()
   expect(getErrorMessage(new Error('Network error'))).toBe('Network error');
   expect(getErrorMessage('oops')).toBe('Something went wrong.');
   expect(getErrorMessage(undefined, 'Custom fallback')).toBe('Custom fallback');
+});
+
+test('imageSrcSet lists each width, or nothing without a path', () => {
+  expect(imageSrcSet('/a.jpg', [185, 342])).toBe(
+    'https://image.tmdb.org/t/p/w185/a.jpg 185w, https://image.tmdb.org/t/p/w342/a.jpg 342w',
+  );
+  expect(imageSrcSet(null, [185])).toBeUndefined();
+});
+
+test('toIsoDate uses the local date', () => {
+  expect(toIsoDate(new Date(2026, 0, 5, 23, 59))).toBe('2026-01-05');
 });

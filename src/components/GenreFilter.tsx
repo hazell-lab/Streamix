@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import type { Genre } from '../types/tmdb';
 
 interface GenreFilterProps {
@@ -9,6 +10,15 @@ interface GenreFilterProps {
 
 // Horizontally scrollable genre chips. `selected` is a genre id or null ("All").
 export default function GenreFilter({ genres = [], selected, onSelect, loading = false }: GenreFilterProps) {
+  const listRef = useRef<HTMLDivElement>(null);
+
+  // The chips scroll sideways: bring the chosen one into view.
+  useEffect(() => {
+    const list = listRef.current;
+    const chip = list?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (list && chip) list.scrollLeft = chip.offsetLeft - (list.clientWidth - chip.offsetWidth) / 2;
+  }, [selected, loading]);
+
   if (loading) {
     return (
       <div className="flex gap-2 overflow-hidden" aria-busy="true" aria-label="Loading genres">
@@ -27,7 +37,7 @@ export default function GenreFilter({ genres = [], selected, onSelect, loading =
     }`;
 
   return (
-    <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:-mx-8 sm:px-8 lg:-mx-14 lg:px-14" role="group" aria-label="Filter by genre">
+    <div ref={listRef} className="no-scrollbar relative -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:-mx-8 sm:px-8 lg:-mx-14 lg:px-14" role="group" aria-label="Filter by genre">
       <button type="button" onClick={() => onSelect(null)} aria-pressed={selected == null} className={chipClass(selected == null)}>
         All
       </button>
