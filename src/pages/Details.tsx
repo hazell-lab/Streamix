@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Calendar, Check, Clock, Play, Plus, Star, Tv } from 'lucide-react';
+import EpisodeList from '../components/EpisodeList';
 import LazyImage from '../components/LazyImage';
 import LoadingSkeleton from '../components/LoadingSkeleton';
 import ErrorMessage from '../components/ErrorMessage';
@@ -69,7 +70,7 @@ export default function Details({ mediaType }: { mediaType: MediaType }) {
   const saved = isInList(details.id, mediaType);
   const genres = details.genres || [];
   const cast = (details.credits?.cast || []).slice(0, 15);
-  const seasons = (details.seasons || []).filter((season) => season.season_number > 0);
+  const seasons = (details.seasons || []).filter((season) => season.season_number > 0 && season.episode_count > 0);
   const similar = details.similar?.results || [];
   const recommendations = details.recommendations?.results || [];
   const browsePath = isTV ? '/tv' : '/movies';
@@ -199,6 +200,8 @@ export default function Details({ mediaType }: { mediaType: MediaType }) {
         </div>
       </section>
 
+      {isTV && seasons.length > 0 && <EpisodeList showId={details.id} seasons={seasons} />}
+
       {/* ---------- Cast ---------- */}
       {cast.length > 0 && (
         <section className="py-4" aria-label="Cast">
@@ -217,29 +220,6 @@ export default function Details({ mediaType }: { mediaType: MediaType }) {
                     <p className="truncate text-xs text-white/50" title={person.character}>{person.character}</p>
                   )}
                 </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      {/* ---------- Seasons (TV only) ---------- */}
-      {isTV && seasons.length > 0 && (
-        <section className="py-4" aria-label="Seasons">
-          <h2 className="page-x mb-1 text-lg font-bold sm:text-xl md:text-2xl">Seasons</h2>
-          <ul className="no-scrollbar flex gap-4 overflow-x-auto px-4 py-4 sm:px-8 lg:px-14">
-            {seasons.map((season) => (
-              <li key={season.id} className="w-36 shrink-0 sm:w-40">
-                <LazyImage
-                  src={imageUrl(season.poster_path, 'w342')}
-                  alt={`${season.name} poster`}
-                  className="aspect-[2/3] rounded-lg ring-1 ring-white/10"
-                />
-                <p className="mt-2 truncate text-sm font-semibold">{season.name}</p>
-                <p className="text-xs text-white/50">
-                  {season.episode_count} episode{season.episode_count === 1 ? '' : 's'}
-                  {season.air_date ? ` • ${season.air_date.slice(0, 4)}` : ''}
-                </p>
               </li>
             ))}
           </ul>

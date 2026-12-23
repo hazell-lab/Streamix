@@ -7,6 +7,7 @@ import type {
   MediaType,
   PagedResults,
   PersonDetails,
+  SeasonDetails,
   SortOption,
   Video,
 } from '../types/tmdb';
@@ -127,6 +128,9 @@ export async function getDetails(type: MediaType, id: string | number): Promise<
     recommendations: { ...data.recommendations, results: tag(data.recommendations?.results, type) },
   };
 }
+
+export const getSeason = (showId: number, season: number) =>
+  request<SeasonDetails>(`/tv/${showId}/season/${season}`);
 
 export const getPerson = (id: string) =>
   request<PersonDetails>(`/person/${id}`, { append_to_response: 'combined_credits' });

@@ -68,13 +68,28 @@ interface CastMember {
   profile_path: string | null;
 }
 
-interface Season {
+export interface Season {
   id: number;
   name: string;
   season_number: number;
   episode_count: number;
   air_date: string | null;
   poster_path: string | null;
+}
+
+export interface Episode {
+  id: number;
+  name: string;
+  episode_number: number;
+  air_date: string | null;
+  overview?: string;
+  runtime?: number | null;
+  still_path: string | null;
+}
+
+export interface SeasonDetails {
+  overview?: string;
+  episodes?: Episode[];
 }
 
 interface NamedEntity {
