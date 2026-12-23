@@ -94,6 +94,26 @@ act(() => result.current[1](['drama']));
 expect(window.localStorage.getItem('tags')).toBe('["drama"]');
 ```
 
+## Browser tests
+
+The tests above use a fake browser that never draws anything, so they can't see layout. **40 more tests** in `e2e` open the built app in a real browser with **Playwright**, on a laptop screen and a phone screen.
+
+| File | What it checks |
+| --- | --- |
+| `e2e/pages.spec.ts` | Every page opens, never scrolls sideways, and passes an accessibility check (axe-core) |
+| `e2e/banner.spec.ts` | Short to very long banner titles stay clear of the menu on six screen sizes |
+| `e2e/player.spec.ts` | Playing, skipping, Continue Watching, and full screen with the F key |
+| `e2e/browse.spec.ts` | A separate list for each profile, filters kept in the address, and search |
+
+`e2e/fixtures.ts` answers every TMDB and YouTube request with made-up data, so no key is needed. A test also fails if the app throws an error or asks for something unexpected.
+
+```bash
+npx playwright install chromium   # once
+npm run test:e2e
+```
+
+To use Edge or Chrome instead of downloading a browser, set `PW_CHANNEL` to `msedge` or `chrome`.
+
 ## Do the tests catch real bugs?
 
 Yes. To check this, three bugs were added on purpose, and the tests caught every one:
@@ -101,3 +121,5 @@ Yes. To check this, three bugs were added on purpose, and the tests caught every
 - The trailer modal ignored the Escape key. **1 test failed.**
 - Adding to My List did nothing. **2 tests failed.**
 - Tabs stopped syncing My List. **1 test failed.**
+
+The browser tests were checked the same way. Putting back an old bug, where long banner titles slid behind the menu, made 5 of the 6 banner tests fail. They also found a new one: titles of three lines sat almost against the menu.

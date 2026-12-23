@@ -9,6 +9,8 @@ export default defineConfig(({ mode }) => ({
   test: {
     // jsdom gives the tests a fake browser (document, window, localStorage).
     environment: 'jsdom',
+    // The browser tests in e2e run with Playwright instead.
+    include: ['tests/**/*.test.{ts,tsx}'],
     setupFiles: ['./tests/setup.ts'],
     // Longer than the 5 seconds a single wait may take (see tests/setup.ts).
     testTimeout: 20000,

@@ -48,6 +48,7 @@ A cinematic, Netflix-inspired streaming UI built with **React, TypeScript, Vite 
 | LocalStorage | Profiles, and each one's My List, Recently Viewed and watch progress |
 | ESLint 9 | Linting (React + Hooks rules) |
 | Vitest + React Testing Library | Unit, hook and component tests (55 tests) |
+| Playwright + axe-core | Browser tests on laptop and phone screens (40 tests) |
 
 ## Installation
 
@@ -90,6 +91,7 @@ npm run typecheck # check types with the TypeScript compiler
 npm run lint      # check the code with ESLint
 npm test          # run all tests once (Vitest)
 npm run test:watch # re-run tests on every save
+npm run test:e2e  # browser tests (first time: npx playwright install chromium)
 ```
 
 Restart `npm run dev` after editing `.env`.
@@ -115,6 +117,7 @@ Streamix/
 │   ├── App.tsx              # layout + routes
 │   └── main.tsx             # providers + router
 ├── tests/                   # Vitest tests: helpers, hooks and components
+├── e2e/                     # Playwright tests: the built app in a real browser
 ├── .env.example
 ├── eslint.config.js
 ├── tailwind.config.js
@@ -124,7 +127,7 @@ Streamix/
 
 ## Deploying
 
-The live demo is at [hazell-lab.github.io/Streamix](https://hazell-lab.github.io/Streamix/). `.github/workflows/pages.yml` lints, tests, type-checks and builds the app on every push to `main`, then publishes it to GitHub Pages. `.github/workflows/ci.yml` runs the same checks and build on every pull request into `main`, without deploying. To set it up in your own copy:
+The live demo is at [hazell-lab.github.io/Streamix](https://hazell-lab.github.io/Streamix/). `.github/workflows/pages.yml` lints, tests (browser tests too), type-checks and builds the app on every push to `main`, then publishes it to GitHub Pages. `.github/workflows/ci.yml` runs the same checks and build on every pull request into `main`, without deploying. To set it up in your own copy:
 
 1. Under **Settings → Pages**, set **Source** to **GitHub Actions**.
 2. Under **Settings → Secrets and variables → Actions**, add a repository secret named `VITE_TMDB_API_KEY` with your TMDB key.

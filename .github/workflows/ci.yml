@@ -1,5 +1,5 @@
 # checks every pull request into main before it can be merged:
-# lint, type check, tests and a production build (no deploy)
+# lint, type check, tests, browser tests and a production build (no deploy)
 name: CI
 
 on:
@@ -29,3 +29,16 @@ jobs:
       - run: npm test
       # the TMDB key is not needed to check that the app builds
       - run: npx vite build --base=/${{ github.event.repository.name }}/
+
+  # opens the built app in a real browser; TMDB and YouTube are stand-ins, so no key is needed
+  browser-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npm run test:e2e
