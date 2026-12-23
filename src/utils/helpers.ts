@@ -4,6 +4,7 @@ import type {
   MediaItem,
   MediaType,
   PersonDetails,
+  ProgressEntry,
   Video,
 } from '../types/tmdb';
 
@@ -76,6 +77,15 @@ export function formatRuntime(minutes: number | null | undefined): string | null
   return hours ? `${hours}h ${mins}m` : `${mins}m`;
 }
 
+// Seconds as a player shows them: 75 -> "1:15", 3675 -> "1:01:15".
+export function formatClock(seconds: number): string {
+  const total = Number.isFinite(seconds) ? Math.max(0, Math.floor(seconds)) : 0;
+  const hours = Math.floor(total / 3600);
+  const mins = Math.floor((total % 3600) / 60);
+  const secs = String(total % 60).padStart(2, '0');
+  return hours ? `${hours}:${String(mins).padStart(2, '0')}:${secs}` : `${mins}:${secs}`;
+}
+
 export function formatDate(iso: string | null | undefined): string | null {
   if (!iso) return null;
   const date = new Date(iso);
@@ -118,11 +128,6 @@ export function pickTrailer(videos: Video[] = []): Video | null {
   );
 }
 
-// Deterministic fake progress (15-84%) for the "Continue Watching" mock row.
-export function pseudoProgress(id: number | string): number {
-  return (((Number(id) || 0) * 37) % 70) + 15;
-}
-
 // Generic: works for any list of objects with an `id` (and optional media_type),
 // and returns the same type it was given.
 export function uniqueById<T extends { id: number; media_type?: string }>(items: T[]): T[] {
@@ -139,6 +144,13 @@ export function uniqueById<T extends { id: number; media_type?: string }>(items:
 // so narrow it before reading `.message`.
 export function getErrorMessage(error: unknown, fallback = 'Something went wrong.'): string {
   return error instanceof Error && error.message ? error.message : fallback;
+}
+
+// Type guard for watch progress read back from LocalStorage.
+export function isProgressEntry(value: unknown): value is ProgressEntry {
+  if (typeof value !== 'object' || value === null) return false;
+  const { item, time, duration } = value as Partial<ProgressEntry>;
+  return isListItem(item) && Number.isFinite(time) && Number.isFinite(duration) && Number(duration) > 0;
 }
 
 /* ---------- People ---------- */

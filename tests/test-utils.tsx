@@ -6,6 +6,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { ToastProvider } from '../src/context/ToastContext';
 import { MyListProvider } from '../src/context/MyListContext';
 import { RecentlyViewedProvider } from '../src/context/RecentlyViewedContext';
+import { WatchProgressProvider } from '../src/context/WatchProgressContext';
 import { TrailerProvider } from '../src/context/TrailerContext';
 import type { MediaItem } from '../src/types/tmdb';
 
@@ -15,7 +16,9 @@ function AllProviders({ children }: { children: ReactNode }) {
       <ToastProvider>
         <MyListProvider>
           <RecentlyViewedProvider>
-            <TrailerProvider>{children}</TrailerProvider>
+            <WatchProgressProvider>
+              <TrailerProvider>{children}</TrailerProvider>
+            </WatchProgressProvider>
           </RecentlyViewedProvider>
         </MyListProvider>
       </ToastProvider>

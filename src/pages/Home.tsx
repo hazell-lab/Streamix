@@ -1,8 +1,8 @@
 import Hero from '../components/Hero';
 import MovieRow from '../components/MovieRow';
-import useFetch from '../hooks/useFetch';
 import usePageTitle from '../hooks/usePageTitle';
 import { useRecentlyViewed } from '../context/RecentlyViewedContext';
+import { useWatchProgress } from '../context/WatchProgressContext';
 import {
   getNowPlayingMovies,
   getPopularMovies,
@@ -11,31 +11,37 @@ import {
   getTrending,
   getUpcomingMovies,
 } from '../services/tmdb';
-import { pseudoProgress } from '../utils/helpers';
+import { getMediaType } from '../utils/helpers';
+import type { MediaItem } from '../types/tmdb';
 
 export default function Home() {
   usePageTitle('Home');
 
   const { items: recentlyViewed } = useRecentlyViewed();
+  const { entries, getEntry, removeProgress } = useWatchProgress();
 
-  // Same request as the "Trending Now" row (the service caches it, so it's only sent once).
-  const { data: trending } = useFetch(() => getTrending('all', 'week'), []);
-  // "Continue Watching" is a mock: trending titles with fake progress bars.
-  const continueWatching = (trending || []).slice(3, 11);
+  const watchedShare = (item: MediaItem) => {
+    const entry = getEntry(item.id, getMediaType(item));
+    return entry ? Math.round((entry.time / entry.duration) * 100) : 0;
+  };
 
   return (
     <main>
       <Hero />
 
       <div className="relative z-10 -mt-16 space-y-2 sm:-mt-28">
+        {entries.length > 0 && (
+          <MovieRow
+            title="Continue Watching"
+            items={entries.map((entry) => entry.item)}
+            getProgress={watchedShare}
+            onRemove={(item) => removeProgress(item.id, getMediaType(item))}
+          />
+        )}
+
         {recentlyViewed.length > 0 && <MovieRow title="Recently Viewed" items={recentlyViewed} />}
 
         <MovieRow title="Trending Now" fetcher={() => getTrending('all', 'week')} />
-
-        {continueWatching.length > 0 && (
-          <MovieRow title="Continue Watching" items={continueWatching} getProgress={(item) => pseudoProgress(item.id)} />
-        )}
-
         <MovieRow title="Popular Movies" fetcher={getPopularMovies} mediaType="movie" />
         <MovieRow title="Top Rated" fetcher={getTopRatedMovies} mediaType="movie" />
         <MovieRow title="Now Playing" fetcher={getNowPlayingMovies} mediaType="movie" />

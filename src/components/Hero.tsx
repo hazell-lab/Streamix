@@ -18,7 +18,7 @@ const SLIDES = 5;
 export default function Hero() {
   const { data, loading, error, refetch } = useFetch(() => getTrending('all', 'day'), []);
   const { data: genreMap } = useFetch(getGenreMap, []);
-  const { trailer, openTrailer } = useTrailer();
+  const { trailer } = useTrailer();
   const reducedMotion = useReducedMotion();
   const { isInList, toggle } = useMyList();
 
@@ -122,10 +122,10 @@ export default function Hero() {
           </p>
 
           <div className="flex animate-rise flex-wrap gap-3 pt-1" style={{ animationDelay: '320ms' }}>
-            <button type="button" onClick={() => openTrailer(featured, type)} className="btn btn-primary">
+            <Link to={`/watch/${type}/${featured.id}`} className="btn btn-primary">
               <Play className="h-5 w-5" fill="currentColor" aria-hidden="true" />
               Play
-            </button>
+            </Link>
             <Link to={`/${type}/${featured.id}`} className="btn btn-secondary">
               <Info className="h-5 w-5" aria-hidden="true" />
               More Info

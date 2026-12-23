@@ -18,9 +18,11 @@ A cinematic, Netflix-inspired streaming UI built with **React, TypeScript, Vite 
 - **Actor pages** (`/person/:id`) – photo, biography and best-known titles, linked from every cast list
 - **Search** – debounced multi-search (movies + TV), loading skeletons, empty state, error handling, "Load more", shareable `?q=` URLs
 - **Movies & TV Shows pages** – curated rows plus genre filtering and sorting, both stored in the URL (e.g. `/movies?genre=28&sort=vote_average.desc`) so links can be shared, with pagination
+- **Player** (`/watch/movie/:id`, `/watch/tv/:id`) – full-window player with its own play, skip, progress, volume and full-screen controls, plus keyboard shortcuts (Space or K, arrows, M, F). It plays trailers through YouTube's player API
+- **Continue Watching** – remembers where you stopped in each title, resumes from there, and clears a title once you finish it
 - **My List** – add/remove titles, persisted in LocalStorage and kept in sync across open tabs
 - **Trailer modal** – YouTube trailer from TMDB; closes with the X button, a click outside, or `Esc`; keeps keyboard focus inside while open and returns it to the button that opened it
-- **Extras** – Recently Viewed row, Continue Watching (mock) row, toast notifications, scroll-to-top button, 404 page, page fade transitions, custom scrollbar
+- **Extras** – Recently Viewed row, toast notifications, scroll-to-top button, 404 page, page fade transitions, custom scrollbar
 - **Responsive** – desktop, laptop, tablet and mobile, with a mobile menu
 - **Motion** – banner pictures drift and cross-fade, rows slide in the first time you reach them, and picks are dealt like cards; all of it stops when the OS "reduce motion" setting is on
 - **Fast first load** – every page except Home is code-split with `React.lazy`, so it is only downloaded when visited
@@ -37,9 +39,9 @@ A cinematic, Netflix-inspired streaming UI built with **React, TypeScript, Vite 
 | Axios | HTTP client |
 | TMDB API | Movie and TV data |
 | Lucide React | Icons |
-| LocalStorage | My List + Recently Viewed |
+| LocalStorage | My List, Recently Viewed and watch progress |
 | ESLint 9 | Linting (React + Hooks rules) |
-| Vitest + React Testing Library | Unit, hook and component tests (39 tests) |
+| Vitest + React Testing Library | Unit, hook and component tests (44 tests) |
 
 ## Installation
 
@@ -97,9 +99,9 @@ Streamix/
 │   ├── assets/              # placeholder image used as a fallback
 │   ├── components/          # Navbar, Hero, MovieRow, MovieCard, MovieGrid, TrailerModal,
 │   │                        # SearchBar, LoadingSkeleton, ErrorMessage, Footer, GenreFilter, ...
-│   ├── context/             # MyList, RecentlyViewed, Toast and Trailer providers
-│   ├── hooks/               # useFetch, useDebounce, useLocalStorage, useDiscover, ...
-│   ├── pages/               # Home, Movies, TVShows, Details, Person, Pick, Search, ...
+│   ├── context/             # MyList, RecentlyViewed, WatchProgress, Toast and Trailer providers
+│   ├── hooks/               # useFetch, useDebounce, useLocalStorage, useYouTubePlayer, ...
+│   ├── pages/               # Home, Movies, TVShows, Details, Watch, Person, Pick, Search, ...
 │   ├── services/tmdb.ts     # every TMDB request lives here
 │   ├── types/tmdb.ts        # shared types: MediaItem, MediaDetails, ListItem, ...
 │   ├── utils/helpers.ts     # image URLs, formatting, small pure functions

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Check, Info, Play, Plus, Star } from 'lucide-react';
+import { Check, Info, Play, Plus, Star, X } from 'lucide-react';
 import LazyImage from './LazyImage';
 import { useMyList } from '../context/MyListContext';
 import { useTrailer } from '../context/TrailerContext';
@@ -24,14 +24,16 @@ interface MovieCardProps {
   mediaType?: MediaType;
   variant?: CardVariant;
   progress?: number;
+  onRemove?: () => void;
 }
 
 /**
  * One movie / TV card.
  * - variant: 'backdrop' (16:9, used in rows) or 'poster' (2:3, used in grids)
- * - progress: optional 0-100 value that draws a "continue watching" bar
+ * - progress: how much has been watched (0-100). Draws a bar, and Play resumes in the player.
+ * - onRemove: adds a button that takes the title out of Continue Watching.
  */
-export default function MovieCard({ item, mediaType = 'movie', variant = 'backdrop', progress }: MovieCardProps) {
+export default function MovieCard({ item, mediaType = 'movie', variant = 'backdrop', progress, onRemove }: MovieCardProps) {
   const { isInList, toggle } = useMyList();
   const { openTrailer } = useTrailer();
 
@@ -60,15 +62,26 @@ export default function MovieCard({ item, mediaType = 'movie', variant = 'backdr
 
         {/* Action buttons: always visible on touch screens, revealed on hover for desktop */}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center gap-1.5 bg-gradient-to-t from-black/90 via-black/50 to-transparent p-2 pt-8 opacity-100 transition-opacity duration-300 md:opacity-0 md:group-focus-within:opacity-100 md:group-hover:opacity-100">
-          <button
-            type="button"
-            onClick={() => openTrailer(item, type)}
-            aria-label={`Play trailer for ${title}`}
-            title="Play trailer"
-            className="pointer-events-auto flex h-8 w-8 items-center justify-center rounded-full bg-white text-black transition hover:scale-110 hover:bg-white/80"
-          >
-            <Play className="h-4 w-4 translate-x-px" fill="currentColor" aria-hidden="true" />
-          </button>
+          {typeof progress === 'number' ? (
+            <Link
+              to={`/watch/${type}/${item.id}`}
+              aria-label={`Resume ${title}`}
+              title="Resume"
+              className="pointer-events-auto flex h-8 w-8 items-center justify-center rounded-full bg-white text-black transition hover:scale-110 hover:bg-white/80"
+            >
+              <Play className="h-4 w-4 translate-x-px" fill="currentColor" aria-hidden="true" />
+            </Link>
+          ) : (
+            <button
+              type="button"
+              onClick={() => openTrailer(item, type)}
+              aria-label={`Play trailer for ${title}`}
+              title="Play trailer"
+              className="pointer-events-auto flex h-8 w-8 items-center justify-center rounded-full bg-white text-black transition hover:scale-110 hover:bg-white/80"
+            >
+              <Play className="h-4 w-4 translate-x-px" fill="currentColor" aria-hidden="true" />
+            </button>
+          )}
           <button
             type="button"
             onClick={() => toggle(item, type)}
@@ -93,6 +106,18 @@ export default function MovieCard({ item, mediaType = 'movie', variant = 'backdr
           </Link>
         </div>
       </div>
+
+      {onRemove && (
+        <button
+          type="button"
+          onClick={onRemove}
+          aria-label={`Remove ${title} from Continue Watching`}
+          title="Remove from row"
+          className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-black/70 text-white transition hover:bg-black focus-visible:opacity-100 md:opacity-0 md:group-focus-within:opacity-100 md:group-hover:opacity-100"
+        >
+          <X className="h-4 w-4" aria-hidden="true" />
+        </button>
+      )}
 
       {typeof progress === 'number' && (
         <div className="h-1 bg-white/20" role="progressbar" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100} aria-label="Watch progress">

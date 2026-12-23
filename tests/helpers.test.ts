@@ -1,6 +1,8 @@
 // Unit tests for the pure helper functions. Run with: npm test (Vitest).
 import { expect, test } from 'vitest';
 import {
+  formatClock,
+  isProgressEntry,
   getKnownFor,
   shuffle,
   formatRuntime,
@@ -13,7 +15,6 @@ import {
   imageUrl,
   isListItem,
   pickTrailer,
-  pseudoProgress,
   toIsoDate,
   toListItem,
   uniqueById,
@@ -66,15 +67,6 @@ test('pickTrailer prefers official YouTube trailers', () => {
   expect(pickTrailer(videos)?.key).toBe('y2');
   expect(pickTrailer(videos.slice(0, 2))?.key).toBe('t1');
   expect(pickTrailer([])).toBe(null);
-});
-
-test('pseudoProgress is stable and stays between 15 and 84', () => {
-  expect(pseudoProgress(550)).toBe(pseudoProgress(550));
-  for (const id of [1, 42, 550, 1399, 99999]) {
-    const value = pseudoProgress(id);
-    expect(value).toBeGreaterThanOrEqual(15);
-    expect(value).toBeLessThanOrEqual(84);
-  }
 });
 
 test('uniqueById removes duplicates but keeps a movie and show with the same id', () => {
@@ -133,4 +125,18 @@ test('shuffle keeps every item and leaves the original alone', () => {
   const original = [1, 2, 3, 4];
   expect([...shuffle(original)].sort()).toEqual([1, 2, 3, 4]);
   expect(original).toEqual([1, 2, 3, 4]);
+});
+
+test('formatClock writes times like a player', () => {
+  expect(formatClock(75.9)).toBe('1:15');
+  expect(formatClock(3675)).toBe('1:01:15');
+  expect(formatClock(Number.NaN)).toBe('0:00');
+});
+
+test('isProgressEntry rejects damaged LocalStorage data', () => {
+  const item = { id: 1, media_type: 'movie', poster_path: null, backdrop_path: null, vote_average: 0 };
+  expect(isProgressEntry({ item, time: 10, duration: 100 })).toBe(true);
+  expect(isProgressEntry({ item, time: 10, duration: 0 })).toBe(false);
+  expect(isProgressEntry({ time: 10, duration: 100 })).toBe(false);
+  expect(isProgressEntry(null)).toBe(false);
 });
