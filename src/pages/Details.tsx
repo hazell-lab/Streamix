@@ -9,7 +9,7 @@ import useFetch from '../hooks/useFetch';
 import usePageTitle from '../hooks/usePageTitle';
 import { useMyList } from '../context/MyListContext';
 import { useRecentlyViewed } from '../context/RecentlyViewedContext';
-import { useTrailer } from '../context/TrailerContext';
+import { useWatchProgress } from '../context/WatchProgressContext';
 import { getDetails } from '../services/tmdb';
 import {
   POSTER_WIDTHS,
@@ -35,7 +35,7 @@ export default function Details({ mediaType }: { mediaType: MediaType }) {
   const { id = '' } = useParams<{ id: string }>();
   const { data: details, loading, error, refetch } = useFetch(() => getDetails(mediaType, id), [mediaType, id]);
 
-  const { openTrailer } = useTrailer();
+  const { getEntry } = useWatchProgress();
   const { isInList, toggle } = useMyList();
   const { addRecent } = useRecentlyViewed();
 
@@ -170,10 +170,10 @@ export default function Details({ mediaType }: { mediaType: MediaType }) {
             </p>
 
             <div className="flex flex-wrap gap-3">
-              <button type="button" onClick={() => openTrailer(details, mediaType)} className="btn btn-primary">
+              <Link to={`/watch/${mediaType}/${details.id}`} className="btn btn-primary">
                 <Play className="h-5 w-5" fill="currentColor" aria-hidden="true" />
-                Watch Trailer
-              </button>
+                {getEntry(details.id, mediaType) ? 'Resume' : 'Play'}
+              </Link>
               <button
                 type="button"
                 onClick={() => toggle(details, mediaType)}

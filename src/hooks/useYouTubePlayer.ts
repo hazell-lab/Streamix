@@ -72,7 +72,11 @@ export type PlayerStatus = 'loading' | 'ready' | 'playing' | 'paused' | 'bufferi
  * Runs a YouTube video inside `container` and reports what it is doing.
  * The video's own controls are hidden, so the page supplies them.
  */
-export default function useYouTubePlayer(container: HTMLElement | null, videoId: string | null) {
+export default function useYouTubePlayer(container: HTMLElement | null, videoId: string | null, startAt = 0) {
+  // Only read when a video is created, so saving progress never restarts it.
+  const startAtRef = useRef(startAt);
+  startAtRef.current = startAt;
+
   const playerRef = useRef<YouTubePlayer | null>(null);
   const [status, setStatus] = useState<PlayerStatus>('loading');
   const [time, setTime] = useState(0);
@@ -100,7 +104,7 @@ export default function useYouTubePlayer(container: HTMLElement | null, videoId:
           videoId,
           width: '100%',
           height: '100%',
-          playerVars: { autoplay: 1, controls: 0, disablekb: 1, fs: 0, rel: 0, playsinline: 1 },
+          playerVars: { autoplay: 1, controls: 0, disablekb: 1, fs: 0, rel: 0, playsinline: 1, start: Math.floor(startAtRef.current) },
           events: {
             onReady: () => {
               if (cancelled) return;

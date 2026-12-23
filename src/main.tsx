@@ -5,6 +5,7 @@ import App from './App';
 import { ToastProvider } from './context/ToastContext';
 import { MyListProvider } from './context/MyListContext';
 import { RecentlyViewedProvider } from './context/RecentlyViewedContext';
+import { WatchProgressProvider } from './context/WatchProgressContext';
 import { TrailerProvider } from './context/TrailerContext';
 import './index.css';
 
@@ -18,9 +19,11 @@ ReactDOM.createRoot(rootElement).render(
       <ToastProvider>
         <MyListProvider>
           <RecentlyViewedProvider>
-            <TrailerProvider>
-              <App />
-            </TrailerProvider>
+            <WatchProgressProvider>
+              <TrailerProvider>
+                <App />
+              </TrailerProvider>
+            </WatchProgressProvider>
           </RecentlyViewedProvider>
         </MyListProvider>
       </ToastProvider>

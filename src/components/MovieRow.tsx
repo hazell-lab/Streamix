@@ -15,6 +15,7 @@ interface MovieRowProps {
   mediaType?: MediaType;
   variant?: CardVariant;
   getProgress?: (item: MediaItem) => number;
+  onRemove?: (item: MediaItem) => void;
 }
 
 /**
@@ -29,6 +30,7 @@ export default function MovieRow({
   mediaType = 'movie',
   variant = 'backdrop',
   getProgress,
+  onRemove,
 }: MovieRowProps) {
   const { data, loading, error, refetch } = useFetch(fetcher || null, []);
   const items = (itemsProp ?? data ?? []).filter(hasImage);
@@ -115,6 +117,7 @@ export default function MovieRow({
                 mediaType={mediaType}
                 variant={variant}
                 progress={getProgress ? getProgress(item) : undefined}
+                onRemove={onRemove ? () => onRemove(item) : undefined}
               />
             </div>
           ))}

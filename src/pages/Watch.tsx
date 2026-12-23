@@ -16,11 +16,13 @@ import ErrorMessage from '../components/ErrorMessage';
 import useFetch from '../hooks/useFetch';
 import usePageTitle from '../hooks/usePageTitle';
 import useYouTubePlayer from '../hooks/useYouTubePlayer';
+import { useWatchProgress } from '../context/WatchProgressContext';
 import { getDetails } from '../services/tmdb';
 import { formatClock, getTitle, getYear, pickTrailer } from '../utils/helpers';
 import type { MediaType } from '../types/tmdb';
 
 const SKIP_SECONDS = 10;
+const SAVE_EVERY_SECONDS = 5;
 const controlClass =
   'flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white transition hover:bg-white/15 active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:opacity-40';
 
@@ -42,8 +44,28 @@ export default function Watch({ mediaType }: { mediaType: MediaType }) {
   usePageTitle(title ? `Watching ${title}` : '');
 
   const [stage, setStage] = useState<HTMLDivElement | null>(null);
-  const player = useYouTubePlayer(stage, video?.key ?? null);
+  const { getEntry, saveProgress, removeProgress } = useWatchProgress();
+  const player = useYouTubePlayer(stage, video?.key ?? null, getEntry(Number(id), mediaType)?.time);
   const { status, playing, time, duration, volume, muted, togglePlay, seek, skip, setVolume, toggleMute } = player;
+
+  // Remember the place every few seconds, and once more when leaving.
+  const latest = useRef({ details, time, duration, ended: false });
+  latest.current = { details, time, duration, ended: status === 'ended' };
+  const saveStep = Math.floor(time / SAVE_EVERY_SECONDS);
+
+  useEffect(() => {
+    const save = () => {
+      const now = latest.current;
+      if (now.details && !now.ended) saveProgress(now.details, mediaType, now.time, now.duration);
+    };
+    save();
+    return save;
+  }, [saveStep, mediaType, saveProgress]);
+
+  // Watched to the end: nothing left to continue.
+  useEffect(() => {
+    if (status === 'ended') removeProgress(Number(id), mediaType);
+  }, [status, id, mediaType, removeProgress]);
 
   const pageRef = useRef<HTMLElement>(null);
   const [fullscreen, setFullscreen] = useState(false);

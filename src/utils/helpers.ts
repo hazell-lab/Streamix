@@ -4,6 +4,7 @@ import type {
   MediaItem,
   MediaType,
   PersonDetails,
+  ProgressEntry,
   Video,
 } from '../types/tmdb';
 
@@ -127,11 +128,6 @@ export function pickTrailer(videos: Video[] = []): Video | null {
   );
 }
 
-// Deterministic fake progress (15-84%) for the "Continue Watching" mock row.
-export function pseudoProgress(id: number | string): number {
-  return (((Number(id) || 0) * 37) % 70) + 15;
-}
-
 // Generic: works for any list of objects with an `id` (and optional media_type),
 // and returns the same type it was given.
 export function uniqueById<T extends { id: number; media_type?: string }>(items: T[]): T[] {
@@ -148,6 +144,13 @@ export function uniqueById<T extends { id: number; media_type?: string }>(items:
 // so narrow it before reading `.message`.
 export function getErrorMessage(error: unknown, fallback = 'Something went wrong.'): string {
   return error instanceof Error && error.message ? error.message : fallback;
+}
+
+// Type guard for watch progress read back from LocalStorage.
+export function isProgressEntry(value: unknown): value is ProgressEntry {
+  if (typeof value !== 'object' || value === null) return false;
+  const { item, time, duration } = value as Partial<ProgressEntry>;
+  return isListItem(item) && Number.isFinite(time) && Number.isFinite(duration) && Number(duration) > 0;
 }
 
 /* ---------- People ---------- */

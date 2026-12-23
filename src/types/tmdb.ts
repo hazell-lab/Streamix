@@ -45,6 +45,13 @@ export interface ListItem {
   first_air_date?: string;
 }
 
+// Where someone stopped watching a title, in seconds. Saved to LocalStorage.
+export interface ProgressEntry {
+  item: ListItem;
+  time: number;
+  duration: number;
+}
+
 export interface Video {
   key: string;
   site: string;
