@@ -11,7 +11,17 @@ import { useMyList } from '../context/MyListContext';
 import { useRecentlyViewed } from '../context/RecentlyViewedContext';
 import { useTrailer } from '../context/TrailerContext';
 import { getDetails } from '../services/tmdb';
-import { formatDate, formatRuntime, getRating, getReleaseDate, getTitle, getYear, imageUrl } from '../utils/helpers';
+import {
+  POSTER_WIDTHS,
+  formatDate,
+  formatRuntime,
+  getRating,
+  getReleaseDate,
+  getTitle,
+  getYear,
+  imageSrcSet,
+  imageUrl,
+} from '../utils/helpers';
 import type { MediaType } from '../types/tmdb';
 
 interface Fact {
@@ -101,6 +111,8 @@ export default function Details({ mediaType }: { mediaType: MediaType }) {
           <div className="mx-auto w-44 sm:w-56 md:w-full">
             <LazyImage
               src={imageUrl(details.poster_path, 'w500')}
+              srcSet={imageSrcSet(details.poster_path, POSTER_WIDTHS)}
+              sizes="260px"
               alt={`${title} poster`}
               className="aspect-[2/3] rounded-xl shadow-2xl shadow-black ring-1 ring-white/10"
               loading="eager"

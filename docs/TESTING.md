@@ -1,6 +1,6 @@
 # Testing in Streamix
 
-Streamix has **34 automated tests** that run with **Vitest** and **React Testing Library**.
+Streamix has **36 automated tests** that run with **Vitest** and **React Testing Library**.
 
 ```bash
 npm test             # run every test once

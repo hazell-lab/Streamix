@@ -34,10 +34,16 @@ export default function App() {
 
   return (
     <div className="flex min-h-screen flex-col bg-surface">
+      <a
+        href="#content"
+        className="btn btn-primary sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:px-4 focus:py-2"
+      >
+        Skip to content
+      </a>
       <Navbar />
 
       {/* Re-keying on the pathname replays the fade-in animation for every page change. */}
-      <div key={location.pathname} className="flex-1 animate-page-in">
+      <div key={location.pathname} id="content" tabIndex={-1} className="flex-1 animate-page-in outline-none">
         <Suspense fallback={<PageFallback />}>
           <Routes location={location}>
             <Route path="/" element={<Home />} />

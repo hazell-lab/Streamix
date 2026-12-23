@@ -5,12 +5,34 @@ const IMAGE_BASE_URL = 'https://image.tmdb.org/t/p';
 // Shared width classes so skeleton rows and real rows line up perfectly.
 export const ROW_CARD_WIDTH = 'w-[44vw] sm:w-[30vw] md:w-[22vw] lg:w-[17vw] xl:w-[14vw]';
 
+// The same widths for the <img sizes> attribute, so the browser downloads an image that fits.
+export const ROW_IMAGE_SIZES =
+  '(min-width: 1280px) 14vw, (min-width: 1024px) 17vw, (min-width: 768px) 22vw, (min-width: 640px) 30vw, 44vw';
+export const GRID_IMAGE_SIZES =
+  '(min-width: 1280px) 16vw, (min-width: 1024px) 20vw, (min-width: 768px) 25vw, (min-width: 640px) 33vw, 50vw';
+
 // Helpers that read a title accept partial or missing data, because TMDB
 // fields are often absent.
 type MaybeItem = Partial<MediaItem> | null | undefined;
 
 export function imageUrl(path: string | null | undefined, size: ImageSize = 'w500'): string | null {
   return path ? `${IMAGE_BASE_URL}/${size}${path}` : null;
+}
+
+// Widths to offer the browser. All of them keep the image's own proportions.
+export const POSTER_WIDTHS = [185, 342, 500];
+export const CARD_BACKDROP_WIDTHS = [300, 500, 780];
+export const BACKDROP_WIDTHS = [780, 1280];
+
+export function imageSrcSet(path: string | null | undefined, widths: number[]): string | undefined {
+  if (!path) return undefined;
+  return widths.map((width) => `${IMAGE_BASE_URL}/w${width}${path} ${width}w`).join(', ');
+}
+
+// Today's date (or another one) as "YYYY-MM-DD" in the visitor's own time zone.
+export function toIsoDate(date: Date): string {
+  const pad = (value: number) => String(value).padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }
 
 export function getTitle(item: MaybeItem): string {

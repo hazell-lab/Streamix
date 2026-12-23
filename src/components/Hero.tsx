@@ -8,7 +8,7 @@ import useFetch from '../hooks/useFetch';
 import { useMyList } from '../context/MyListContext';
 import { useTrailer } from '../context/TrailerContext';
 import { getGenreMap, getTrending } from '../services/tmdb';
-import { getMediaType, getRating, getTitle, getYear, imageUrl } from '../utils/helpers';
+import { BACKDROP_WIDTHS, getMediaType, getRating, getTitle, getYear, imageSrcSet, imageUrl } from '../utils/helpers';
 
 // Big cinematic banner featuring a random trending title.
 export default function Hero() {
@@ -45,6 +45,9 @@ export default function Hero() {
     <section className="relative h-[75vh] min-h-[500px] w-full overflow-hidden sm:h-[85vh]" aria-label="Featured title">
       <LazyImage
         src={imageUrl(featured.backdrop_path, 'w1280')}
+        srcSet={imageSrcSet(featured.backdrop_path, BACKDROP_WIDTHS)}
+        // The banner is up to 85vh tall and the picture is 16:9, so tall screens need a wider file.
+        sizes="max(100vw, 151vh)"
         alt=""
         className="absolute inset-0"
         imgClassName="object-top"
