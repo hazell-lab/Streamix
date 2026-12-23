@@ -6,7 +6,7 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefresh from 'eslint-plugin-react-refresh';
 
 export default tseslint.config(
-  { ignores: ['dist', 'node_modules'] },
+  { ignores: ['dist', 'dist-e2e', 'node_modules', 'test-results'] },
   {
     // Config files that stay in plain JavaScript (tailwind, postcss, this file).
     files: ['*.js'],
