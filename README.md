@@ -6,7 +6,11 @@ A cinematic, Netflix-inspired streaming UI built with **React, TypeScript, Vite 
 
 **[🔗 Live Demo](https://hazell-lab.github.io/Streamix/)** · [Source code](https://github.com/hazell-lab/Streamix) · [Portfolio](https://hazell-lab.github.io)
 
-![Streamix home page](docs/screenshot.png)
+![Streamix home page: a large banner for a trending movie above a Continue Watching row](docs/images/home.jpg)
+
+| Profiles | Player | Episode lists |
+| --- | --- | --- |
+| ![The "Who's watching?" screen with four profiles](docs/images/profiles.jpg) | ![The full-window player with its own controls](docs/images/player.jpg) | ![A list of episodes with a season menu](docs/images/episodes.jpg) |
 
 ## Features
 
@@ -94,7 +98,7 @@ Restart `npm run dev` after editing `.env`.
 
 ```
 Streamix/
-├── docs/                    # README screenshot + TypeScript notes
+├── docs/                    # README pictures, testing and TypeScript notes
 ├── .github/workflows/       # pull request checks + GitHub Pages deploy
 ├── public/                  # favicon
 ├── src/
