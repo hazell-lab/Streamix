@@ -4,6 +4,7 @@ import { Calendar, Check, Clock, Play, Plus, Star, Tv } from 'lucide-react';
 import LazyImage from '../components/LazyImage';
 import LoadingSkeleton from '../components/LoadingSkeleton';
 import ErrorMessage from '../components/ErrorMessage';
+import WhereToWatch from '../components/WhereToWatch';
 import MovieRow from '../components/MovieRow';
 import useFetch from '../hooks/useFetch';
 import usePageTitle from '../hooks/usePageTitle';
@@ -100,7 +101,7 @@ export default function Details({ mediaType }: { mediaType: MediaType }) {
             src={imageUrl(details.backdrop_path, 'w1280')}
             alt=""
             className="absolute inset-0 -z-10"
-            imgClassName="object-top opacity-60"
+            imgClassName="object-top opacity-60 animate-settle"
             loading="eager"
           />
         )}
@@ -196,6 +197,8 @@ export default function Details({ mediaType }: { mediaType: MediaType }) {
         </div>
       </section>
 
+      <WhereToWatch title={title} regions={details['watch/providers']?.results ?? {}} />
+
       {/* ---------- Cast ---------- */}
       {cast.length > 0 && (
         <section className="py-4" aria-label="Cast">
@@ -203,15 +206,17 @@ export default function Details({ mediaType }: { mediaType: MediaType }) {
           <ul className="no-scrollbar flex gap-4 overflow-x-auto px-4 py-4 sm:px-8 lg:px-14">
             {cast.map((person) => (
               <li key={`${person.id}-${person.credit_id || person.character}`} className="w-28 shrink-0 sm:w-32">
-                <LazyImage
-                  src={imageUrl(person.profile_path, 'w185')}
-                  alt={person.name}
-                  className="aspect-[2/3] rounded-lg ring-1 ring-white/10"
-                />
-                <p className="mt-2 truncate text-sm font-semibold" title={person.name}>{person.name}</p>
-                {person.character && (
-                  <p className="truncate text-xs text-white/50" title={person.character}>{person.character}</p>
-                )}
+                <Link to={`/person/${person.id}`} className="group block rounded-lg">
+                  <LazyImage
+                    src={imageUrl(person.profile_path, 'w185')}
+                    alt=""
+                    className="aspect-[2/3] rounded-lg ring-1 ring-white/10 transition duration-200 group-hover:ring-2 group-hover:ring-white/70"
+                  />
+                  <p className="mt-2 truncate text-sm font-semibold" title={person.name}>{person.name}</p>
+                  {person.character && (
+                    <p className="truncate text-xs text-white/50" title={person.character}>{person.character}</p>
+                  )}
+                </Link>
               </li>
             ))}
           </ul>

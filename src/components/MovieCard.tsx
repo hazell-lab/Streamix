@@ -81,7 +81,7 @@ export default function MovieCard({ item, mediaType = 'movie', variant = 'backdr
                 : 'border-white/60 bg-black/50 text-white hover:border-white'
             }`}
           >
-            {saved ? <Check className="h-4 w-4" aria-hidden="true" /> : <Plus className="h-4 w-4" aria-hidden="true" />}
+            {saved ? <Check className="h-4 w-4 animate-tick" aria-hidden="true" /> : <Plus className="h-4 w-4" aria-hidden="true" />}
           </button>
           <Link
             to={detailsPath}

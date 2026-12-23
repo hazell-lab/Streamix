@@ -17,6 +17,8 @@ const TVShows = lazy(() => import('./pages/TVShows'));
 const Details = lazy(() => import('./pages/Details'));
 const Search = lazy(() => import('./pages/Search'));
 const MyList = lazy(() => import('./pages/MyList'));
+const Person = lazy(() => import('./pages/Person'));
+const Pick = lazy(() => import('./pages/Pick'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 function PageFallback() {
@@ -51,6 +53,8 @@ export default function App() {
             <Route path="/tv" element={<TVShows />} />
             <Route path="/movie/:id" element={<Details mediaType="movie" />} />
             <Route path="/tv/:id" element={<Details mediaType="tv" />} />
+            <Route path="/person/:id" element={<Person />} />
+            <Route path="/pick" element={<Pick />} />
             <Route path="/search" element={<Search />} />
             <Route path="/my-list" element={<MyList />} />
             <Route path="*" element={<NotFound />} />

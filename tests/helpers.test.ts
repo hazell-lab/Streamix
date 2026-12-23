@@ -1,6 +1,10 @@
 // Unit tests for the pure helper functions. Run with: npm test (Vitest).
 import { expect, test } from 'vitest';
 import {
+  getBrowserRegion,
+  getKnownFor,
+  groupProviders,
+  shuffle,
   formatRuntime,
   getErrorMessage,
   getMediaType,
@@ -115,4 +119,31 @@ test('imageSrcSet lists each width, or nothing without a path', () => {
 
 test('toIsoDate uses the local date', () => {
   expect(toIsoDate(new Date(2026, 0, 5, 23, 59))).toBe('2026-01-05');
+});
+
+test('getBrowserRegion reads the country, or falls back to US', () => {
+  expect(getBrowserRegion(['en', 'en-MY'])).toBe('MY');
+  expect(getBrowserRegion(['en'])).toBe('US');
+});
+
+test('groupProviders drops empty groups and duplicate free services', () => {
+  const tubi = { provider_id: 1, provider_name: 'Tubi', logo_path: null };
+  expect(groupProviders({ free: [tubi], ads: [tubi], rent: [] })).toEqual([{ label: 'Free on', providers: [tubi] }]);
+  expect(groupProviders(undefined)).toEqual([]);
+});
+
+test('getKnownFor puts well-known work first and skips talk shows', () => {
+  const credit = (id: number, vote_count: number, genre_ids: number[] = []) => ({ id, vote_count, genre_ids, poster_path: '/p.jpg' });
+  const person = { id: 1, name: 'Someone', profile_path: null, known_for_department: 'Acting' };
+  const known = getKnownFor({
+    ...person,
+    combined_credits: { cast: [credit(1, 10), credit(2, 900), credit(3, 5000, [10767])], crew: [credit(4, 9999)] },
+  });
+  expect(known.map((item) => item.id)).toEqual([2, 1]);
+});
+
+test('shuffle keeps every item and leaves the original alone', () => {
+  const original = [1, 2, 3, 4];
+  expect([...shuffle(original)].sort()).toEqual([1, 2, 3, 4]);
+  expect(original).toEqual([1, 2, 3, 4]);
 });

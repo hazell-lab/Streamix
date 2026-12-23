@@ -16,11 +16,12 @@ const NAV_LINKS: NavItem[] = [
   { to: '/', label: 'Home', end: true },
   { to: '/movies', label: 'Movies' },
   { to: '/tv', label: 'TV Shows' },
+  { to: '/pick', label: 'Pick for me' },
   { to: '/my-list', label: 'My List' },
 ];
 
 const linkClass = ({ isActive }: { isActive: boolean }) =>
-  `text-sm transition-colors duration-200 hover:text-white ${
+  `nav-link relative py-1.5 text-sm transition-colors duration-200 hover:text-white ${
     isActive ? 'font-semibold text-white' : 'text-white/70'
   }`;
 

@@ -6,7 +6,7 @@ export type MediaType = 'movie' | 'tv';
 export type SortOption = 'popularity.desc' | 'vote_average.desc';
 
 // Poster / backdrop / profile widths that TMDB serves.
-export type ImageSize = 'w185' | 'w342' | 'w500' | 'w780' | 'w1280' | 'original';
+export type ImageSize = 'w92' | 'w185' | 'w342' | 'w500' | 'w780' | 'w1280' | 'original';
 
 export interface Genre {
   id: number;
@@ -75,6 +75,42 @@ interface NamedEntity {
   name: string;
 }
 
+interface Provider {
+  provider_id: number;
+  provider_name: string;
+  logo_path: string | null;
+}
+
+// What one country offers. `flatrate` is TMDB's word for "included in a subscription".
+export interface WatchOffers {
+  link?: string;
+  flatrate?: Provider[];
+  free?: Provider[];
+  ads?: Provider[];
+  rent?: Provider[];
+  buy?: Provider[];
+}
+
+// Country code -> offers, e.g. { MY: {...}, US: {...} }.
+export type WatchRegions = Record<string, WatchOffers | undefined>;
+
+export interface ProviderGroup {
+  label: string;
+  providers: Provider[];
+}
+
+export interface PersonDetails {
+  id: number;
+  name: string;
+  biography?: string;
+  birthday?: string | null;
+  deathday?: string | null;
+  place_of_birth?: string | null;
+  profile_path: string | null;
+  known_for_department?: string;
+  combined_credits?: { cast?: MediaItem[]; crew?: MediaItem[] };
+}
+
 // The full details page response (with videos, credits, similar and
 // recommendations appended in the same request).
 export interface MediaDetails extends MediaItem {
@@ -92,6 +128,7 @@ export interface MediaDetails extends MediaItem {
   credits?: { cast: CastMember[] };
   similar?: { results: MediaItem[] };
   recommendations?: { results: MediaItem[] };
+  'watch/providers'?: { results?: WatchRegions };
 }
 
 // A page of results, as returned by discover and search.

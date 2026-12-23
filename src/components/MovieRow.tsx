@@ -4,6 +4,7 @@ import MovieCard, { type CardVariant } from './MovieCard';
 import LoadingSkeleton from './LoadingSkeleton';
 import ErrorMessage from './ErrorMessage';
 import useFetch from '../hooks/useFetch';
+import useSeen from '../hooks/useSeen';
 import { ROW_CARD_WIDTH, getMediaType, hasImage } from '../utils/helpers';
 import type { MediaItem, MediaType } from '../types/tmdb';
 
@@ -31,6 +32,10 @@ export default function MovieRow({
 }: MovieRowProps) {
   const { data, loading, error, refetch } = useFetch(fetcher || null, []);
   const items = (itemsProp ?? data ?? []).filter(hasImage);
+
+  // Cards slide in the first time the row scrolls into view.
+  const [rowNode, setRowNode] = useState<HTMLDivElement | null>(null);
+  const seen = useSeen(rowNode);
 
   const scrollRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
@@ -82,7 +87,7 @@ export default function MovieRow({
   return (
     <section className="py-2" aria-label={title}>
       {heading}
-      <div className="group/row relative">
+      <div ref={setRowNode} className="group/row relative">
         {canScrollLeft && (
           <button
             type="button"
@@ -99,8 +104,12 @@ export default function MovieRow({
           onScroll={updateArrows}
           className="no-scrollbar flex gap-2 overflow-x-auto scroll-smooth px-4 py-5 sm:px-8 lg:px-14"
         >
-          {items.map((item) => (
-            <div key={`${getMediaType(item, mediaType)}-${item.id}`} className={`shrink-0 ${ROW_CARD_WIDTH}`}>
+          {items.map((item, index) => (
+            <div
+              key={`${getMediaType(item, mediaType)}-${item.id}`}
+              className={`shrink-0 ${ROW_CARD_WIDTH} ${seen ? 'animate-slide-in' : 'opacity-0'}`}
+              style={{ animationDelay: `${Math.min(index, 8) * 45}ms` }}
+            >
               <MovieCard
                 item={item}
                 mediaType={mediaType}
