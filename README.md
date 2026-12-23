@@ -14,7 +14,6 @@ A cinematic, Netflix-inspired streaming UI built with **React, TypeScript, Vite 
 - **Smooth carousels** – left/right arrows, smooth scrolling, arrows appear only when there is more to scroll
 - **Movie cards** – hover-to-enlarge animation, play trailer, add to My List, details button, lazy-loaded images with fallbacks
 - **Details pages** (`/movie/:id`, `/tv/:id`) – backdrop, poster, rating, runtime/seasons, genres, cast, trailer, similar and recommended titles
-- **Where to watch** – the services that stream, rent or sell each title, by country; your country is remembered (data from JustWatch via TMDB)
 - **Pick for me** (`/pick`) – choose a mood and how much time you have, and get three well-rated movies
 - **Actor pages** (`/person/:id`) – photo, biography and best-known titles, linked from every cast list
 - **Search** – debounced multi-search (movies + TV), loading skeletons, empty state, error handling, "Load more", shareable `?q=` URLs
@@ -40,7 +39,7 @@ A cinematic, Netflix-inspired streaming UI built with **React, TypeScript, Vite 
 | Lucide React | Icons |
 | LocalStorage | My List + Recently Viewed |
 | ESLint 9 | Linting (React + Hooks rules) |
-| Vitest + React Testing Library | Unit, hook and component tests (43 tests) |
+| Vitest + React Testing Library | Unit, hook and component tests (39 tests) |
 
 ## Installation
 

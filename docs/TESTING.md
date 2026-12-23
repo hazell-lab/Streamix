@@ -1,6 +1,6 @@
 # Testing in Streamix
 
-Streamix has **43 automated tests** that run with **Vitest** and **React Testing Library**.
+Streamix has **39 automated tests** that run with **Vitest** and **React Testing Library**.
 
 ```bash
 npm test             # run every test once
@@ -18,7 +18,6 @@ npm run test:watch   # re-run the tests each time you save a file
 | `tests/components/GenreFilter.test.tsx` | Selecting genres, `aria-pressed` for screen readers, the loading state |
 | `tests/components/ErrorMessage.test.tsx` | `role="alert"` and the "Try again" button |
 | `tests/components/MovieCard.test.tsx` | Adding and removing a title from My List, LocalStorage, toast messages |
-| `tests/components/WhereToWatch.test.tsx` | Services per country, remembering the choice, and the "not available" message |
 | `tests/pages.test.tsx` | Pick for me: three movies, then three others with no repeats |
 | `tests/components/TrailerModal.test.tsx` | Opening the trailer, Escape to close, focus returning to the Play button, no-trailer and error states |
 

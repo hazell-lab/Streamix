@@ -4,7 +4,6 @@ import { Calendar, Check, Clock, Play, Plus, Star, Tv } from 'lucide-react';
 import LazyImage from '../components/LazyImage';
 import LoadingSkeleton from '../components/LoadingSkeleton';
 import ErrorMessage from '../components/ErrorMessage';
-import WhereToWatch from '../components/WhereToWatch';
 import MovieRow from '../components/MovieRow';
 import useFetch from '../hooks/useFetch';
 import usePageTitle from '../hooks/usePageTitle';
@@ -199,8 +198,6 @@ export default function Details({ mediaType }: { mediaType: MediaType }) {
           </div>
         </div>
       </section>
-
-      <WhereToWatch title={title} regions={details['watch/providers']?.results ?? {}} />
 
       {/* ---------- Cast ---------- */}
       {cast.length > 0 && (

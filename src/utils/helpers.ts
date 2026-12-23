@@ -4,9 +4,7 @@ import type {
   MediaItem,
   MediaType,
   PersonDetails,
-  ProviderGroup,
   Video,
-  WatchOffers,
 } from '../types/tmdb';
 
 const IMAGE_BASE_URL = 'https://image.tmdb.org/t/p';
@@ -141,40 +139,6 @@ export function uniqueById<T extends { id: number; media_type?: string }>(items:
 // so narrow it before reading `.message`.
 export function getErrorMessage(error: unknown, fallback = 'Something went wrong.'): string {
   return error instanceof Error && error.message ? error.message : fallback;
-}
-
-/* ---------- Where to watch ---------- */
-
-// The visitor's country from their browser language ("en-MY" -> "MY").
-export function getBrowserRegion(languages: readonly string[] = navigator.languages): string {
-  for (const language of languages) {
-    const region = /-([A-Z]{2})\b/.exec(language)?.[1];
-    if (region) return region;
-  }
-  return 'US';
-}
-
-export function getRegionName(code: string): string {
-  try {
-    return new Intl.DisplayNames('en', { type: 'region' }).of(code) ?? code;
-  } catch {
-    return code;
-  }
-}
-
-// Turns TMDB's offer types into the groups people recognise, leaving out empty ones.
-export function groupProviders(offers: WatchOffers | undefined): ProviderGroup[] {
-  if (!offers) return [];
-  const free = [...(offers.free ?? []), ...(offers.ads ?? [])];
-  return [
-    { label: 'Included with', providers: offers.flatrate ?? [] },
-    {
-      label: 'Free on',
-      providers: free.filter((one, index) => free.findIndex((other) => other.provider_id === one.provider_id) === index),
-    },
-    { label: 'Rent from', providers: offers.rent ?? [] },
-    { label: 'Buy from', providers: offers.buy ?? [] },
-  ].filter((group) => group.providers.length > 0);
 }
 
 /* ---------- People ---------- */

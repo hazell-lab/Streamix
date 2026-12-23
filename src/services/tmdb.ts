@@ -118,7 +118,7 @@ export const getAiringTV = () => getList('/tv/on_the_air', 'tv');
 
 export async function getDetails(type: MediaType, id: string | number): Promise<MediaDetails> {
   const data = await request<MediaDetails>(`/${type}/${id}`, {
-    append_to_response: 'videos,credits,similar,recommendations,watch/providers',
+    append_to_response: 'videos,credits,similar,recommendations',
   });
   return {
     ...data,

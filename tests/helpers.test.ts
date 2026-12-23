@@ -1,9 +1,7 @@
 // Unit tests for the pure helper functions. Run with: npm test (Vitest).
 import { expect, test } from 'vitest';
 import {
-  getBrowserRegion,
   getKnownFor,
-  groupProviders,
   shuffle,
   formatRuntime,
   getErrorMessage,
@@ -119,17 +117,6 @@ test('imageSrcSet lists each width, or nothing without a path', () => {
 
 test('toIsoDate uses the local date', () => {
   expect(toIsoDate(new Date(2026, 0, 5, 23, 59))).toBe('2026-01-05');
-});
-
-test('getBrowserRegion reads the country, or falls back to US', () => {
-  expect(getBrowserRegion(['en', 'en-MY'])).toBe('MY');
-  expect(getBrowserRegion(['en'])).toBe('US');
-});
-
-test('groupProviders drops empty groups and duplicate free services', () => {
-  const tubi = { provider_id: 1, provider_name: 'Tubi', logo_path: null };
-  expect(groupProviders({ free: [tubi], ads: [tubi], rent: [] })).toEqual([{ label: 'Free on', providers: [tubi] }]);
-  expect(groupProviders(undefined)).toEqual([]);
 });
 
 test('getKnownFor puts well-known work first and skips talk shows', () => {
