@@ -97,13 +97,16 @@ export default function Details({ mediaType }: { mediaType: MediaType }) {
       {/* ---------- Backdrop + main info ---------- */}
       <section className="relative isolate overflow-hidden">
         {details.backdrop_path && (
-          <LazyImage
-            src={imageUrl(details.backdrop_path, 'w1280')}
-            alt=""
-            className="absolute inset-0 -z-10"
-            imgClassName="object-top opacity-60 animate-settle"
-            loading="eager"
-          />
+          // The wrapper does the positioning: LazyImage is always `relative` itself.
+          <div className="absolute inset-0 -z-10">
+            <LazyImage
+              src={imageUrl(details.backdrop_path, 'w1280')}
+              alt=""
+              className="h-full"
+              imgClassName="object-top opacity-60 animate-settle"
+              loading="eager"
+            />
+          </div>
         )}
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-surface via-surface/80 to-surface/30" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-surface via-surface/40 to-black/50" />
