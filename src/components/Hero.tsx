@@ -16,6 +16,7 @@ const SLIDES = 5;
 // The text is stacked up from the bottom, so a long title on a short screen would
 // reach the menu. Longer titles and shorter screens get smaller letters instead.
 function getTitleSize(title: string): string {
+  if (title.length > 48) return 'text-3xl sm:text-4xl lg:text-5xl';
   if (title.length > 32) return 'text-4xl sm:text-5xl lg:text-6xl';
   if (title.length > 20) return 'text-4xl sm:text-6xl lg:text-7xl short:lg:text-6xl';
   return 'text-5xl sm:text-7xl lg:text-8xl short:sm:text-[4.25rem]';
