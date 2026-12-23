@@ -30,6 +30,7 @@ export function imageUrl(path: string | null | undefined, size: ImageSize = 'w50
 // Widths to offer the browser. All of them keep the image's own proportions.
 export const POSTER_WIDTHS = [185, 342, 500];
 export const CARD_BACKDROP_WIDTHS = [300, 500, 780];
+export const STILL_WIDTHS = [300, 500];
 export const BACKDROP_WIDTHS = [780, 1280];
 
 export function imageSrcSet(path: string | null | undefined, widths: number[]): string | undefined {
@@ -90,7 +91,9 @@ export function formatDate(iso: string | null | undefined): string | null {
   if (!iso) return null;
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return null;
-  return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  // TMDB sends plain dates, which JavaScript reads as UTC. Showing them in UTC too
+  // keeps the day right for visitors west of London.
+  return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 }
 
 // Keep only the fields we need before saving to LocalStorage.

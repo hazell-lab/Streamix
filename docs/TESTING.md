@@ -1,6 +1,6 @@
 # Testing in Streamix
 
-Streamix has **49 automated tests** that run with **Vitest** and **React Testing Library**.
+Streamix has **52 automated tests** that run with **Vitest** and **React Testing Library**.
 
 ```bash
 npm test             # run every test once
@@ -21,6 +21,7 @@ npm run test:watch   # re-run the tests each time you save a file
 | `tests/pages.test.tsx` | Pick for me: three movies, then three others with no repeats |
 | `tests/profiles.test.tsx` | Asking who is watching, separate lists for each profile, renaming, and deleting a profile with its lists |
 | `tests/watch.test.tsx` | The player saves your place, resumes from it and clears it at the end; the K shortcut; the Continue Watching row and its remove button (uses a stand-in for YouTube's player) |
+| `tests/components/EpisodeList.test.tsx` | Folding long seasons, changing season, opening a season from a link, unaired episodes, retrying after an error |
 | `tests/components/TrailerModal.test.tsx` | Opening the trailer, Escape to close, focus returning to the Play button, no-trailer and error states |
 
 ## How the tests are set up
