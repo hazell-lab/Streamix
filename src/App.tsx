@@ -20,6 +20,7 @@ const MyList = lazy(() => import('./pages/MyList'));
 const Person = lazy(() => import('./pages/Person'));
 const Pick = lazy(() => import('./pages/Pick'));
 const Watch = lazy(() => import('./pages/Watch'));
+const Profiles = lazy(() => import('./pages/Profiles'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 function PageFallback() {
@@ -34,6 +35,14 @@ export default function App() {
   const location = useLocation();
 
   if (!hasApiKey) return <MissingApiKey />;
+
+  if (location.pathname === '/profiles') {
+    return (
+      <Suspense fallback={<div className="h-screen bg-surface" />}>
+        <Profiles />
+      </Suspense>
+    );
+  }
 
   // The player takes over the whole window: no navbar or footer.
   if (location.pathname.startsWith('/watch/')) {

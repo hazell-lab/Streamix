@@ -4,6 +4,7 @@ import type { ReactElement, ReactNode } from 'react';
 import { render } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { ToastProvider } from '../src/context/ToastContext';
+import { ProfilesProvider } from '../src/context/ProfilesContext';
 import { MyListProvider } from '../src/context/MyListContext';
 import { RecentlyViewedProvider } from '../src/context/RecentlyViewedContext';
 import { WatchProgressProvider } from '../src/context/WatchProgressContext';
@@ -14,13 +15,15 @@ function AllProviders({ children }: { children: ReactNode }) {
   return (
     <MemoryRouter>
       <ToastProvider>
-        <MyListProvider>
-          <RecentlyViewedProvider>
-            <WatchProgressProvider>
-              <TrailerProvider>{children}</TrailerProvider>
-            </WatchProgressProvider>
-          </RecentlyViewedProvider>
-        </MyListProvider>
+        <ProfilesProvider>
+          <MyListProvider>
+            <RecentlyViewedProvider>
+              <WatchProgressProvider>
+                <TrailerProvider>{children}</TrailerProvider>
+              </WatchProgressProvider>
+            </RecentlyViewedProvider>
+          </MyListProvider>
+        </ProfilesProvider>
       </ToastProvider>
     </MemoryRouter>
   );
