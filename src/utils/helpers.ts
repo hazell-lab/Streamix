@@ -76,6 +76,15 @@ export function formatRuntime(minutes: number | null | undefined): string | null
   return hours ? `${hours}h ${mins}m` : `${mins}m`;
 }
 
+// Seconds as a player shows them: 75 -> "1:15", 3675 -> "1:01:15".
+export function formatClock(seconds: number): string {
+  const total = Number.isFinite(seconds) ? Math.max(0, Math.floor(seconds)) : 0;
+  const hours = Math.floor(total / 3600);
+  const mins = Math.floor((total % 3600) / 60);
+  const secs = String(total % 60).padStart(2, '0');
+  return hours ? `${hours}:${String(mins).padStart(2, '0')}:${secs}` : `${mins}:${secs}`;
+}
+
 export function formatDate(iso: string | null | undefined): string | null {
   if (!iso) return null;
   const date = new Date(iso);

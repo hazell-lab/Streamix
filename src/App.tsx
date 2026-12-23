@@ -19,6 +19,7 @@ const Search = lazy(() => import('./pages/Search'));
 const MyList = lazy(() => import('./pages/MyList'));
 const Person = lazy(() => import('./pages/Person'));
 const Pick = lazy(() => import('./pages/Pick'));
+const Watch = lazy(() => import('./pages/Watch'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 function PageFallback() {
@@ -33,6 +34,19 @@ export default function App() {
   const location = useLocation();
 
   if (!hasApiKey) return <MissingApiKey />;
+
+  // The player takes over the whole window: no navbar or footer.
+  if (location.pathname.startsWith('/watch/')) {
+    return (
+      <Suspense fallback={<div className="h-screen bg-black" />}>
+        <Routes>
+          <Route path="/watch/movie/:id" element={<Watch mediaType="movie" />} />
+          <Route path="/watch/tv/:id" element={<Watch mediaType="tv" />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </Suspense>
+    );
+  }
 
   return (
     <div className="flex min-h-screen flex-col bg-surface">

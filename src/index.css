@@ -64,6 +64,48 @@
 }
 
 @layer components {
+  .player-stage iframe {
+    @apply absolute inset-0 h-full w-full;
+  }
+
+  /* Player sliders: red up to the current point, grey after it. */
+  .player-range {
+    @apply h-6 min-w-0 cursor-pointer appearance-none bg-transparent focus-visible:outline-none disabled:cursor-default disabled:opacity-40;
+  }
+
+  .player-range::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 999px;
+    background: linear-gradient(to right, #e50914 var(--filled), rgb(255 255 255 / 0.3) var(--filled));
+  }
+
+  .player-range::-moz-range-track {
+    height: 4px;
+    border-radius: 999px;
+    background: linear-gradient(to right, #e50914 var(--filled), rgb(255 255 255 / 0.3) var(--filled));
+  }
+
+  .player-range::-webkit-slider-thumb {
+    @apply h-4 w-4 appearance-none rounded-full bg-brand transition-transform;
+    margin-top: -6px;
+  }
+
+  .player-range::-moz-range-thumb {
+    @apply h-4 w-4 rounded-full border-0 bg-brand transition-transform;
+  }
+
+  .player-range:hover::-webkit-slider-thumb {
+    transform: scale(1.25);
+  }
+
+  .player-range:focus-visible::-webkit-slider-thumb {
+    box-shadow: 0 0 0 3px white;
+  }
+
+  .player-range:focus-visible::-moz-range-thumb {
+    box-shadow: 0 0 0 3px white;
+  }
+
   /* The line under the current page grows from the left. */
   .nav-link::after {
     content: '';

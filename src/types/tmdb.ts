@@ -101,6 +101,7 @@ export interface MediaDetails extends MediaItem {
   networks?: NamedEntity[];
   created_by?: NamedEntity[];
   seasons?: Season[];
+  videos?: { results?: Video[] };
   credits?: { cast: CastMember[] };
   similar?: { results: MediaItem[] };
   recommendations?: { results: MediaItem[] };
