@@ -1,9 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
-import { ChevronDown, Menu, Search, Trash2, User, X, Bookmark } from 'lucide-react';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { ChevronDown, Menu, Pencil, Search, Trash2, X, Bookmark } from 'lucide-react';
+import Avatar from './Avatar';
 import useScrolled from '../hooks/useScrolled';
 import useClickOutside from '../hooks/useClickOutside';
 import { useMyList } from '../context/MyListContext';
+import { useProfiles } from '../context/ProfilesContext';
+import { useToast } from '../context/ToastContext';
 import { useRecentlyViewed } from '../context/RecentlyViewedContext';
 
 interface NavItem {
@@ -30,6 +33,17 @@ export default function Navbar() {
   const location = useLocation();
   const { items: myList } = useMyList();
   const { items: recent, clearRecent } = useRecentlyViewed();
+
+  const { profiles, active, choose } = useProfiles();
+  const { showToast } = useToast();
+  const navigate = useNavigate();
+
+  const switchTo = (id: string, name: string) => {
+    choose(id);
+    setProfileOpen(false);
+    navigate('/');
+    showToast(`Now watching as ${name}`, 'info');
+  };
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
@@ -106,12 +120,10 @@ export default function Navbar() {
               onClick={() => setProfileOpen((open) => !open)}
               aria-haspopup="menu"
               aria-expanded={profileOpen}
-              aria-label="Profile menu"
+              aria-label={active ? `Profile menu, ${active.name}` : 'Profile menu'}
               className="flex items-center gap-1 rounded-md p-1 transition hover:bg-white/10"
             >
-              <span className="flex h-8 w-8 items-center justify-center rounded-md bg-gradient-to-br from-brand to-orange-500">
-                <User className="h-5 w-5" aria-hidden="true" />
-              </span>
+              {active && <Avatar id={active.avatar} className="h-8 w-8 rounded-md" />}
               <ChevronDown
                 className={`hidden h-4 w-4 transition-transform sm:block ${profileOpen ? 'rotate-180' : ''}`}
                 aria-hidden="true"
@@ -123,6 +135,30 @@ export default function Navbar() {
                 role="menu"
                 className="absolute right-0 mt-2 w-56 animate-pop-in overflow-hidden rounded-lg border border-white/10 bg-surface-raised py-1 shadow-2xl shadow-black/70"
               >
+                {profiles
+                  .filter((profile) => profile.id !== active?.id)
+                  .map((profile) => (
+                    <button
+                      key={profile.id}
+                      type="button"
+                      role="menuitem"
+                      onClick={() => switchTo(profile.id, profile.name)}
+                      aria-label={`Switch to ${profile.name}`}
+                      className="flex w-full items-center gap-3 px-4 py-2 text-left text-sm text-white/80 transition hover:bg-white/10 hover:text-white"
+                    >
+                      <Avatar id={profile.avatar} className="h-7 w-7 shrink-0 rounded" />
+                      <span className="truncate">{profile.name}</span>
+                    </button>
+                  ))}
+                <Link
+                  to="/profiles"
+                  state={{ manage: true }}
+                  role="menuitem"
+                  className="mb-1 flex items-center gap-3 border-b border-white/10 px-4 py-2.5 text-sm text-white/80 transition hover:bg-white/10 hover:text-white"
+                >
+                  <Pencil className="h-4 w-4" aria-hidden="true" />
+                  Manage profiles
+                </Link>
                 <Link
                   to="/my-list"
                   role="menuitem"

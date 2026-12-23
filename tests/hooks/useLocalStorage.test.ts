@@ -28,6 +28,21 @@ describe('useLocalStorage', () => {
     expect(result.current[0]).toEqual([]);
   });
 
+  test('switching to another key loads its value and leaves the first one alone', () => {
+    window.localStorage.setItem('tags:b', '["horror"]');
+    const { result, rerender } = renderHook(({ key }) => useLocalStorage<string[]>(key, []), {
+      initialProps: { key: 'tags:a' },
+    });
+    act(() => result.current[1](['drama']));
+
+    rerender({ key: 'tags:b' });
+    expect(result.current[0]).toEqual(['horror']);
+
+    act(() => result.current[1](['comedy']));
+    expect(window.localStorage.getItem('tags:a')).toBe('["drama"]');
+    expect(window.localStorage.getItem('tags:b')).toBe('["comedy"]');
+  });
+
   test('picks up changes made in another browser tab', () => {
     const { result } = renderHook(() => useLocalStorage<string[]>('tags', []));
 

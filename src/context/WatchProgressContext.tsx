@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useMemo, type ReactNode } from 'react';
-import useLocalStorage from '../hooks/useLocalStorage';
+import useProfileStorage from '../hooks/useProfileStorage';
 import { isProgressEntry, toListItem } from '../utils/helpers';
+import { PROFILE_KEYS } from '../utils/profileData';
 import type { MediaItem, MediaType, ProgressEntry } from '../types/tmdb';
 
 interface WatchProgressContextValue {
@@ -12,7 +13,6 @@ interface WatchProgressContextValue {
 }
 
 const WatchProgressContext = createContext<WatchProgressContextValue | null>(null);
-const STORAGE_KEY = 'streamix:progress';
 const MAX_ENTRIES = 20;
 
 // Opening something by mistake shouldn't put it in Continue Watching...
@@ -25,7 +25,7 @@ const isSame = (entry: ProgressEntry, id: number, mediaType: MediaType) =>
   entry.item.id === id && entry.item.media_type === mediaType;
 
 export function WatchProgressProvider({ children }: { children: ReactNode }) {
-  const [stored, setStored] = useLocalStorage<unknown>(STORAGE_KEY, []);
+  const [stored, setStored] = useProfileStorage(PROFILE_KEYS.progress);
   const entries = useMemo(() => readEntries(stored), [stored]);
 
   const removeProgress = useCallback(

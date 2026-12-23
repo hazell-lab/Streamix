@@ -1,6 +1,6 @@
 # Testing in Streamix
 
-Streamix has **44 automated tests** that run with **Vitest** and **React Testing Library**.
+Streamix has **49 automated tests** that run with **Vitest** and **React Testing Library**.
 
 ```bash
 npm test             # run every test once
@@ -13,20 +13,21 @@ npm run test:watch   # re-run the tests each time you save a file
 | --- | --- |
 | `tests/helpers.test.ts` | Pure functions: titles, years, ratings, runtimes, trailer picking, de-duplication, LocalStorage validation |
 | `tests/hooks/useDebounce.test.ts` | The search box value only updates after typing stops (uses fake timers) |
-| `tests/hooks/useLocalStorage.test.ts` | Saving, loading, corrupted JSON, and syncing between browser tabs |
+| `tests/hooks/useLocalStorage.test.ts` | Saving, loading, corrupted JSON, switching keys, and syncing between browser tabs |
 | `tests/components/SearchBar.test.tsx` | Typing, the clear button, and submitting with Enter |
 | `tests/components/GenreFilter.test.tsx` | Selecting genres, `aria-pressed` for screen readers, the loading state |
 | `tests/components/ErrorMessage.test.tsx` | `role="alert"` and the "Try again" button |
 | `tests/components/MovieCard.test.tsx` | Adding and removing a title from My List, LocalStorage, toast messages |
 | `tests/pages.test.tsx` | Pick for me: three movies, then three others with no repeats |
+| `tests/profiles.test.tsx` | Asking who is watching, separate lists for each profile, renaming, and deleting a profile with its lists |
 | `tests/watch.test.tsx` | The player saves your place, resumes from it and clears it at the end; the K shortcut; the Continue Watching row and its remove button (uses a stand-in for YouTube's player) |
 | `tests/components/TrailerModal.test.tsx` | Opening the trailer, Escape to close, focus returning to the Play button, no-trailer and error states |
 
 ## How the tests are set up
 
 - **`vite.config.ts`** has a `test` section. `environment: 'jsdom'` gives the tests a fake browser (a `document`, `window` and `localStorage`) so components can render without opening a real browser.
-- **`tests/setup.ts`** runs before every test file. It adds extra matchers such as `toBeInTheDocument()` and `toHaveAttribute()`, and resets LocalStorage after each test so tests don't affect each other.
-- **`tests/test-utils.tsx`** has `renderWithProviders()`, which wraps a component in the same providers as `main.tsx` (router, toasts, My List, recently viewed, watch progress, trailer). Components that call `useMyList()` would crash without them.
+- **`tests/setup.ts`** runs before every test file. It adds extra matchers such as `toBeInTheDocument()` and `toHaveAttribute()`, and resets the browser's storage after each test so tests don't affect each other.
+- **`tests/test-utils.tsx`** has `renderWithProviders()`, which wraps a component in the same providers as `main.tsx` (router, toasts, profiles, My List, recently viewed, watch progress, trailer). Components that call `useMyList()` would crash without them.
 
 ## The ideas behind the tests
 

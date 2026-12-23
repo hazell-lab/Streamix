@@ -1,4 +1,14 @@
-import { useEffect, useState, type Dispatch, type SetStateAction } from 'react';
+import { useCallback, useEffect, useState, type Dispatch, type SetStateAction } from 'react';
+
+function read<T>(key: string, initialValue: T): T {
+  try {
+    const raw = window.localStorage.getItem(key);
+    return raw !== null ? (JSON.parse(raw) as T) : initialValue;
+  } catch {
+    // Corrupted JSON or storage blocked (private mode) - start fresh.
+    return initialValue;
+  }
+}
 
 // Like useState, but the value is saved to (and restored from) LocalStorage.
 // Returns the same [value, setValue] pair as useState, typed with T.
@@ -6,15 +16,24 @@ export default function useLocalStorage<T>(
   key: string,
   initialValue: T,
 ): [T, Dispatch<SetStateAction<T>>] {
-  const [value, setValue] = useState<T>(() => {
-    try {
-      const raw = window.localStorage.getItem(key);
-      return raw !== null ? (JSON.parse(raw) as T) : initialValue;
-    } catch {
-      // Corrupted JSON or storage blocked (private mode) - start fresh.
-      return initialValue;
-    }
-  });
+  // The key is kept with its value, so one key's value can never be saved under another.
+  const [state, setState] = useState(() => ({ key, value: read(key, initialValue) }));
+
+  let current = state;
+  if (state.key !== key) {
+    current = { key, value: read(key, initialValue) };
+    setState(current);
+  }
+  const { value } = current;
+
+  const setValue = useCallback(
+    (action: SetStateAction<T>) =>
+      setState((previous) => ({
+        key: previous.key,
+        value: typeof action === 'function' ? (action as (value: T) => T)(previous.value) : action,
+      })),
+    [],
+  );
 
   useEffect(() => {
     try {
@@ -39,7 +58,7 @@ export default function useLocalStorage<T>(
     return () => window.removeEventListener('storage', onStorage);
     // initialValue is usually an inline [] - leaving it out avoids re-subscribing every render.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [key]);
+  }, [key, setValue]);
 
   return [value, setValue];
 }

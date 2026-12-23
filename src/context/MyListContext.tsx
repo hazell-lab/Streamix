@@ -1,7 +1,8 @@
 import { createContext, useCallback, useContext, useMemo, type ReactNode } from 'react';
-import useLocalStorage from '../hooks/useLocalStorage';
+import useProfileStorage from '../hooks/useProfileStorage';
 import { useToast } from './ToastContext';
 import { getMediaType, getTitle, isListItem, toListItem } from '../utils/helpers';
+import { PROFILE_KEYS } from '../utils/profileData';
 import type { ListItem, MediaItem, MediaType } from '../types/tmdb';
 
 interface MyListContextValue {
@@ -12,11 +13,9 @@ interface MyListContextValue {
 }
 
 const MyListContext = createContext<MyListContextValue | null>(null);
-const STORAGE_KEY = 'streamix:my-list';
 
 export function MyListProvider({ children }: { children: ReactNode }) {
-  // Stored as `unknown`: LocalStorage could hold anything, so it is validated below.
-  const [stored, setStored] = useLocalStorage<unknown>(STORAGE_KEY, []);
+  const [stored, setStored] = useProfileStorage(PROFILE_KEYS.myList);
   const { showToast } = useToast();
 
   // Guard against anything unexpected in LocalStorage.
