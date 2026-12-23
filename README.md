@@ -48,7 +48,7 @@ A cinematic, Netflix-inspired streaming UI built with **React, TypeScript, Vite 
 | LocalStorage | Profiles, and each one's My List, Recently Viewed and watch progress |
 | ESLint 9 | Linting (React + Hooks rules) |
 | Vitest + React Testing Library | Unit, hook and component tests (55 tests) |
-| Playwright + axe-core | Browser tests on laptop and phone screens (40 tests) |
+| Playwright + axe-core | Browser tests on laptop and phone screens (23 tests) |
 
 ## Installation
 

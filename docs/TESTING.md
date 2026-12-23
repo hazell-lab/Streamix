@@ -96,7 +96,7 @@ expect(window.localStorage.getItem('tags')).toBe('["drama"]');
 
 ## Browser tests
 
-The tests above use a fake browser that never draws anything, so they can't see layout. **40 more tests** in `e2e` open the built app in a real browser with **Playwright**, on a laptop screen and a phone screen.
+The tests above use a fake browser that never draws anything, so they can't see layout. **23 more tests** in `e2e` open the built app in a real browser with **Playwright**. Most run on both a laptop and a phone screen, so a full run shows 40 passed.
 
 | File | What it checks |
 | --- | --- |
