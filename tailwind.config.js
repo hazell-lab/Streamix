@@ -3,6 +3,10 @@ export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
+      screens: {
+        // Small laptops and phones held sideways.
+        short: { raw: '(max-height: 860px)' },
+      },
       colors: {
         brand: {
           DEFAULT: '#e50914',

@@ -14,7 +14,7 @@ interface LoadingSkeletonProps {
 export default function LoadingSkeleton({ variant = 'row', count }: LoadingSkeletonProps) {
   if (variant === 'hero') {
     return (
-      <div className="relative h-[75vh] min-h-[500px] w-full sm:h-[85vh]" aria-busy="true" aria-label="Loading featured title">
+      <div className="hero-height relative w-full" aria-busy="true" aria-label="Loading featured title">
         <div className="skeleton absolute inset-0 rounded-none" />
         <div className="page-x absolute inset-x-0 bottom-24 space-y-4 sm:bottom-36">
           <div className="skeleton h-12 w-3/4 max-w-md" />

@@ -13,6 +13,14 @@ import { BACKDROP_WIDTHS, getMediaType, getRating, getTitle, getYear, imageSrcSe
 
 const SLIDES = 5;
 
+// The text is stacked up from the bottom, so a long title on a short screen would
+// reach the menu. Longer titles and shorter screens get smaller letters instead.
+function getTitleSize(title: string): string {
+  if (title.length > 32) return 'text-4xl sm:text-5xl lg:text-6xl';
+  if (title.length > 20) return 'text-4xl sm:text-6xl lg:text-7xl short:lg:text-6xl';
+  return 'text-5xl sm:text-7xl lg:text-8xl short:sm:text-[4.25rem]';
+}
+
 // Big cinematic banner that moves through today's trending titles.
 // It waits while someone is pointing at it, using it, or watching a trailer.
 export default function Hero() {
@@ -60,7 +68,7 @@ export default function Hero() {
 
   return (
     <section
-      className="relative h-[75vh] min-h-[500px] w-full overflow-hidden sm:h-[85vh]"
+      className="hero-height relative w-full overflow-hidden"
       aria-label="Trending today"
       onMouseEnter={() => setBusy(true)}
       onMouseLeave={() => setBusy(false)}
@@ -99,7 +107,7 @@ export default function Hero() {
             Trending today
           </span>
 
-          <h1 className="animate-rise font-display text-5xl leading-none tracking-wide drop-shadow-lg sm:text-7xl lg:text-8xl" style={{ animationDelay: '80ms' }}>
+          <h1 className={`animate-rise font-display leading-none tracking-wide drop-shadow-lg ${getTitleSize(title)}`} style={{ animationDelay: '80ms' }}>
             {title}
           </h1>
 
